@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        (function () {
+            var d = document.documentElement;
+            // Theme before first paint (no flash); the brand default is dark
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') t = 'dark';
+                d.setAttribute('data-theme', t);
+            } catch (e) { d.setAttribute('data-theme', 'dark'); }
+            d.classList.add('js');
+            // Turkish needs the latin-ext font subset (ğ ş İ): fetch it up front so the first paint does not swap
+            try {
+                var l = localStorage.getItem('lang') || navigator.language || '';
+                if (/^tr/i.test(l)) ['500', '700'].forEach(function (w) {
+                    var k = document.createElement('link');
+                    k.rel = 'preload'; k.as = 'font'; k.type = 'font/woff2'; k.crossOrigin = '';
+                    k.href = '/assets/fonts/space-grotesk-latin-ext-' + w + '-normal.woff2';
+                    document.head.appendChild(k);
+                });
+            } catch (e) {}
+            // Safety net: if the main script never boots, do not leave the page hidden
+            setTimeout(function () {
+                if (window.__siteReady) return;
+                if (document.body) document.body.classList.add('is-loaded');
+                [].forEach.call(document.querySelectorAll('[data-reveal], .sec-rule'), function (e) { e.classList.add('in'); });
+            }, 6000);
+        })();
+    </script>
+
+    <title>Privacy | Jelada Studios</title>
+    <meta name="description" content="What happens when you visit jeladastudios.com: cookieless visit counts, a GitHub API call for the latest release, and nothing else.">
+    <meta name="author" content="Jelada Studios">
+    <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
+    <link rel="canonical" href="https://jeladastudios.com/privacy/">
+
+    <link rel="icon" href="/assets/img/fts-favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="/assets/img/fts-favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/img/fts-apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jelada Studios">
+    <meta property="og:title" content="Privacy | Jelada Studios">
+    <meta property="og:description" content="What happens when you visit jeladastudios.com: cookieless visit counts, a GitHub API call for the latest release, and nothing else.">
+    <meta property="og:url" content="https://jeladastudios.com/privacy/">
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" crossorigin>
+
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=3a7d5ec4">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b862aace">
+    <link rel="stylesheet" href="/assets/css/doc.css?v=ecb8ad54">
+
+    <noscript>
+        <style>
+            #progress, #toTop, #mobileMenu { display: none !important; }
+        </style>
+    </noscript>
+</head>
+<body class="antialiased" data-spy="off">
+
+    <div id="progress" aria-hidden="true"></div>
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:bg-purewhite focus:text-black focus:px-4 focus:py-2 focus:font-mono focus:uppercase focus:tracking-widest">
+        Skip to content
+    </a>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <div id="sentinelNav" class="sentinel" style="top:60px" aria-hidden="true"></div>
+    <div id="sentinelTop" class="sentinel" style="top:600px" aria-hidden="true"></div>
+
+    <nav id="navbar" aria-label="Primary" class="site-nav fixed top-0 left-0 w-full z-40 px-6 md:px-12 flex justify-between items-center">
+        <a href="/" aria-label="Jelada Studios, home" class="brand flex items-center gap-3 group shrink-0">
+            <img src="/assets/img/logo-mark.svg" alt="" width="42" height="36" class="h-9 md:h-10 w-auto invert opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+            <span lang="en" class="hidden sm:inline font-bold uppercase tracking-tight text-lg leading-none">Jelada Studios</span>
+        </a>
+        <div class="nav-links hidden md:flex items-center gap-6 lg:gap-8 font-mono text-sm uppercase tracking-widest">
+            <a href="/#about" data-i18n="nav.about" class="nav-link hover:text-purewhite text-rawgray transition-colors">About</a>
+            <a href="/#games" data-i18n="nav.games" class="nav-link hover:text-purewhite text-rawgray transition-colors">Games</a>
+            <a href="/#other" data-i18n="nav.projects" class="nav-link hover:text-purewhite text-rawgray transition-colors">Projects</a>
+            <a href="#contact" data-i18n="nav.contact" class="nav-link hover:text-purewhite text-rawgray transition-colors">Contact</a>
+            <span class="text-faint" aria-hidden="true">|</span>
+            <button type="button" data-theme-toggle aria-label="Toggle light/dark theme" class="text-rawgray hover:text-purewhite transition-colors w-5 text-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="flex items-center gap-2">
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+                <span class="text-faint" aria-hidden="true">/</span>
+                <button type="button" class="lang-btn" data-lang="tr">TR</button>
+            </div>
+            <span id="navInd" class="nav-ind" aria-hidden="true"></span>
+        </div>
+        <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden text-purewhite text-2xl w-10 h-10 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-7 h-7" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+    </nav>
+
+    <div id="mobileMenu" aria-label="Menu">
+        <button id="menuClose" type="button" aria-label="Close menu" class="absolute top-6 right-6 text-purewhite text-3xl w-10 h-10 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-8 h-8" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+        <a href="/#about" data-i18n="nav.about" class="mobile-link font-mono text-2xl uppercase tracking-widest text-rawgray hover:text-purewhite">About</a>
+        <a href="/#games" data-i18n="nav.games" class="mobile-link font-mono text-2xl uppercase tracking-widest text-rawgray hover:text-purewhite">Games</a>
+        <a href="/#other" data-i18n="nav.projects" class="mobile-link font-mono text-2xl uppercase tracking-widest text-rawgray hover:text-purewhite">Projects</a>
+        <a href="#contact" data-i18n="nav.contact" class="mobile-link font-mono text-2xl uppercase tracking-widest text-rawgray hover:text-purewhite">Contact</a>
+        <div class="menu-tools flex items-center gap-5 mt-6">
+            <button type="button" data-theme-toggle aria-label="Toggle light/dark theme" class="text-rawgray hover:text-purewhite transition-colors text-xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <span class="text-faint" aria-hidden="true">|</span>
+            <div class="flex items-center gap-3 font-mono text-lg uppercase tracking-widest">
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+                <span class="text-faint" aria-hidden="true">/</span>
+                <button type="button" class="lang-btn" data-lang="tr">TR</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main" class="doc">
+        <div class="doc-col">
+            <a href="/" class="doc-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span lang="en" data-i18n="p.back">Jelada Studios</span></a>
+            <p class="doc-tag" data-reveal="up" data-i18n="p.tag">// PRIVACY</p>
+            <h1 class="doc-title" data-reveal="up" style="--reveal-delay:80ms" data-i18n="p.title">Privacy</h1>
+            <p class="doc-lead" data-reveal="up" style="--reveal-delay:160ms" data-i18n="p.lead">This site has no ads, no accounts and no cookies. This page lists everything that happens when you visit it.</p>
+            <div class="doc-body">
+                <section data-reveal="up">
+                    <h2 data-i18n="p.h1">Visit counts</h2>
+                    <p data-i18n-html="p.t1">We count visits with Cloudflare Web Analytics. It sets no cookies and does not follow you from site to site; it records which page was opened, the site you came from, and the browser and country, all in aggregate. We use it to see which pages people read.</p>
+                </section>
+                <section data-reveal="up">
+                    <h2 data-i18n="p.h2">The latest release</h2>
+                    <p data-i18n-html="p.t2">The FT's Geology page asks GitHub's public API (<code>api.github.com</code>) for the latest release, to show its version, size and checksum. Your browser makes that request, so GitHub sees your IP address as it does for any page you open. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> applies.</p>
+                </section>
+                <section data-reveal="up">
+                    <h2 data-i18n="p.h3">Videos</h2>
+                    <p data-i18n-html="p.t3">The trailer is not loaded until you press play. Then it comes from YouTube's privacy-enhanced address, <code>youtube-nocookie.com</code>.</p>
+                </section>
+                <section data-reveal="up">
+                    <h2 data-i18n="p.h4">Your settings</h2>
+                    <p data-i18n-html="p.t4">Your choice of theme and language is kept in your browser's local storage, on your own device. It is never sent anywhere, and clearing this site's data removes it. The fonts are served from this site, not from a font service.</p>
+                </section>
+                <section data-reveal="up">
+                    <h2 data-i18n="p.h5">Downloads</h2>
+                    <p data-i18n-html="p.t5">Download buttons take you to GitHub or CurseForge. Their own privacy terms apply there.</p>
+                </section>
+                <section data-reveal="up">
+                    <h2 data-i18n="p.h6">Contact</h2>
+                    <p data-i18n-html="p.t6">Questions about this page: <a href="mailto:contact@jeladastudios.com">contact@jeladastudios.com</a>. To report a security problem, see <a href="/.well-known/security.txt">security.txt</a>.</p>
+                </section>
+                <p class="doc-note" data-reveal="up" data-i18n="p.date">Last updated 22 November 2026</p>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contact" class="doc-foot">
+        <div class="doc-foot-in">
+            <p>&copy; <span id="year">2026</span> <span lang="en">Jelada Studios</span>. <span data-i18n="footer.copy">All rights reserved.</span></p>
+            <nav aria-label="Footer">
+                <a href="mailto:contact@jeladastudios.com" lang="en">contact@jeladastudios.com</a>
+                <a href="/fts-geology/changes/" data-i18n="foot.versions">Versions</a>
+                <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+                <a href="/.well-known/security.txt" data-i18n="foot.security">Security</a>
+            </nav>
+        </div>
+    </footer>
+
+    <button id="toTop" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    </button>
+
+    <script>
+        /* Page copy for both languages. The engine that applies it lives in /assets/js/site.js. */
+        window.SITE_I18N = {
+    "en": {
+        "nav.about": "About",
+        "nav.games": "Games",
+        "nav.projects": "Projects",
+        "nav.contact": "Contact",
+        "foot.privacy": "Privacy",
+        "foot.versions": "Versions",
+        "foot.security": "Security",
+        "footer.copy": "All rights reserved.",
+        "p.back": "Jelada Studios",
+        "p.tag": "// PRIVACY",
+        "p.title": "Privacy",
+        "p.lead": "This site has no ads, no accounts and no cookies. This page lists everything that happens when you visit it.",
+        "p.h1": "Visit counts",
+        "p.t1": "We count visits with Cloudflare Web Analytics. It sets no cookies and does not follow you from site to site; it records which page was opened, the site you came from, and the browser and country, all in aggregate. We use it to see which pages people read.",
+        "p.h2": "The latest release",
+        "p.t2": "The FT's Geology page asks GitHub's public API (<code>api.github.com</code>) for the latest release, to show its version, size and checksum. Your browser makes that request, so GitHub sees your IP address as it does for any page you open. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub's privacy statement</a> applies.",
+        "p.h3": "Videos",
+        "p.t3": "The trailer is not loaded until you press play. Then it comes from YouTube's privacy-enhanced address, <code>youtube-nocookie.com</code>.",
+        "p.h4": "Your settings",
+        "p.t4": "Your choice of theme and language is kept in your browser's local storage, on your own device. It is never sent anywhere, and clearing this site's data removes it. The fonts are served from this site, not from a font service.",
+        "p.h5": "Downloads",
+        "p.t5": "Download buttons take you to GitHub or CurseForge. Their own privacy terms apply there.",
+        "p.h6": "Contact",
+        "p.t6": "Questions about this page: <a href=\"mailto:contact@jeladastudios.com\">contact@jeladastudios.com</a>. To report a security problem, see <a href=\"/.well-known/security.txt\">security.txt</a>.",
+        "p.date": "Last updated 22 November 2026"
+    },
+    "tr": {
+        "nav.about": "Hakkımızda",
+        "nav.games": "Oyunlar",
+        "nav.projects": "Projeler",
+        "nav.contact": "İletişim",
+        "foot.privacy": "Gizlilik",
+        "foot.versions": "Sürümler",
+        "foot.security": "Güvenlik",
+        "footer.copy": "Tüm hakları saklıdır.",
+        "p.back": "Jelada Studios",
+        "p.tag": "// GİZLİLİK",
+        "p.title": "Gizlilik",
+        "p.lead": "Bu sitede reklam, hesap ve çerez yok. Bu sayfa, siteyi açtığında olan her şeyi sayar.",
+        "p.h1": "Ziyaret sayıları",
+        "p.t1": "Ziyaretleri Cloudflare Web Analytics ile sayıyoruz. Çerez koymaz, seni siteden siteye izlemez; hangi sayfanın açıldığını, nereden gelindiğini, tarayıcıyı ve ülkeyi toplu olarak kaydeder. Hangi sayfaların okunduğunu görmek için kullanıyoruz.",
+        "p.h2": "Son sürüm",
+        "p.t2": "FT's Geology sayfası son sürümün numarasını, boyutunu ve sağlama toplamını göstermek için GitHub'ın açık API'sine (<code>api.github.com</code>) sorar. Bu isteği tarayıcın yapar; GitHub, açtığın her sayfada olduğu gibi IP adresini görür. <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub'ın gizlilik bildirimi</a> geçerlidir.",
+        "p.h3": "Videolar",
+        "p.t3": "Fragman sen oynat tuşuna basana kadar yüklenmez. Bastığında YouTube'un gizlilik odaklı adresinden, <code>youtube-nocookie.com</code> üzerinden gelir.",
+        "p.h4": "Ayarların",
+        "p.t4": "Tema ve dil seçimin tarayıcının yerel depolamasında, kendi cihazında tutulur. Hiçbir yere gönderilmez; bu sitenin verilerini silince o da silinir. Yazı tipleri bir yazı tipi hizmetinden değil, bu siteden gelir.",
+        "p.h5": "İndirmeler",
+        "p.t5": "İndirme düğmeleri seni GitHub'a ya da CurseForge'a götürür. Orada onların gizlilik koşulları geçerlidir.",
+        "p.h6": "İletişim",
+        "p.t6": "Bu sayfayla ilgili sorular: <a href=\"mailto:contact@jeladastudios.com\">contact@jeladastudios.com</a>. Bir güvenlik sorunu bildirmek için <a href=\"/.well-known/security.txt\">security.txt</a> dosyasına bak.",
+        "p.date": "Son güncelleme 22 Kasım 2026"
+    }
+};
+    </script>
+    <script src="/assets/js/site.js?v=82746b13" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6120cb4a1eba44138483f33ec8c89895"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

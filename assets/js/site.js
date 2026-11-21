@@ -21,12 +21,9 @@
     const yearEl = $('#year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    /* ================= Smooth scroll (Lenis) ================= */
-    let lenis = null;
-    let programmatic = false; // true while a nav click is scrolling, so the bar does not hide mid-trip
-    if (!reduced && typeof window.Lenis === 'function') {
-        lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: true });
-    }
+    /* ================= Scrolling: the browser's own (smooth where motion is welcome, see site.css) ================= */
+    const lenis = null;
+    let programmatic = false;
 
     function scrollToTarget(hash) {
         const el = hash && hash !== '#' && hash !== '#top' ? $(hash) : null;
@@ -92,67 +89,6 @@
         });
     });
 
-    /* ================= Word split (About paragraph) ================= */
-    // Wraps every word in a span carrying its index, so CSS can light the words up in sequence.
-    function splitWords(el) {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-            acceptNode: (n) => (n.parentElement.classList.contains('w') || !n.nodeValue.trim())
-                ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
-        });
-        const nodes = [];
-        while (walker.nextNode()) nodes.push(walker.currentNode);
-        nodes.forEach((node) => {
-            const frag = document.createDocumentFragment();
-            node.nodeValue.split(/(\s+)/).forEach((part) => {
-                if (!part) return;
-                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-                const s = document.createElement('span');
-                s.className = 'w';
-                s.textContent = part;
-                frag.appendChild(s);
-            });
-            node.parentNode.replaceChild(frag, node);
-        });
-        const words = $$('.w', el);
-        words.forEach((w, i) => { w.style.setProperty('--i', i); w.style.setProperty('--n', words.length); });
-        el.classList.add('is-split');
-    }
-
-    /* ================= Kinetic type: letters in masks ================= */
-    // Splits an element's text into words and letters so CSS can raise them one by one. The heading
-    // gets an aria-label and the pieces are hidden from assistive tech, so it still reads as one phrase.
-    const textFromHtml = (html) => html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-    function splitChars(el) {
-        if (el.querySelector('.c')) return;
-        el.__label = textFromHtml(el.innerHTML);
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-            acceptNode: (n) => n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
-        });
-        const nodes = [];
-        while (walker.nextNode()) nodes.push(walker.currentNode);
-        let ci = 0;
-        nodes.forEach((node) => {
-            const frag = document.createDocumentFragment();
-            node.nodeValue.split(/(\s+)/).forEach((part) => {
-                if (!part) return;
-                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-                const word = document.createElement('span');
-                word.className = 'cw';
-                word.setAttribute('aria-hidden', 'true');
-                Array.from(part).forEach((ch) => {
-                    const c = document.createElement('span');
-                    c.className = 'c';
-                    c.style.setProperty('--ci', ci++);
-                    c.textContent = ch;
-                    word.appendChild(c);
-                });
-                frag.appendChild(word);
-            });
-            node.parentNode.replaceChild(frag, node);
-        });
-        const heading = el.closest('h1, h2');
-        if (heading) heading.setAttribute('aria-label', $$('[data-chars]', heading).map((e) => e.__label || textFromHtml(e.innerHTML)).join(' '));
-    }
 
     /* ================= Nav indicator + scrollspy ================= */
     const navLinks = $$('.nav-link');
@@ -197,11 +133,11 @@
         const items = [];
         $$('[data-i18n]').forEach((el) => {
             const v = dict[el.getAttribute('data-i18n')];
-            if (v != null) items.push({ el, apply: () => { el.textContent = v; if (el.hasAttribute('data-chars')) splitChars(el); } });
+            if (v != null) items.push({ el, apply: () => { el.textContent = v; } });
         });
         $$('[data-i18n-html]').forEach((el) => {
             const v = dict[el.getAttribute('data-i18n-html')];
-            if (v != null) items.push({ el, apply: () => { el.innerHTML = v; if (el.hasAttribute('data-split')) splitWords(el); if (el.hasAttribute('data-chars')) splitChars(el); } });
+            if (v != null) items.push({ el, apply: () => { el.innerHTML = v; } });
         });
         // Image descriptions change with the language (they are not text on screen, so no wipe)
         $$('[data-i18n-alt]').forEach((el) => { const v = dict[el.getAttribute('data-i18n-alt')]; if (v != null) el.setAttribute('alt', v); });
@@ -221,8 +157,6 @@
     const savedLang = store.get('lang');
     const initialLang = savedLang || (navigator.language && navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en');
     setLang(initialLang, false);
-    $$('[data-split]').forEach(splitWords);
-    $$('[data-chars]').forEach(splitChars);
     $$('.lang-btn').forEach((btn) => btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang'), true)));
 
     /* ================= Reveal system (opt-in hiding) ================= */
@@ -247,34 +181,14 @@
         }, 2500));
     }
 
-    /* ================= Preloader (logo zoom-through, once per session) ================= */
+    /* ================= Entrance: the hero comes in as soon as the headline font is ready ================= */
     (function () {
-        const preloader = $('#preloader');
         let revealed = false;
-        function reveal() { if (revealed) return; revealed = true; body.classList.add('is-loaded'); }
-        if (reduced || !preloader || root.classList.contains('no-pl')) {
-            if (preloader) preloader.remove();
-            // Two frames so the hero's starting state is painted before it animates
-            requestAnimationFrame(() => requestAnimationFrame(reveal));
-            return;
-        }
-        try { sessionStorage.setItem('jelada:pl', '1'); } catch (e) {}
-        // The preloader leaves when the headline font and the hero photograph are really ready
-        // (never later than 2.8s), and never before the mark has had time to land.
-        const heroImg = $('.hero-img, [data-hero-decode]');
-        const ready = Promise.race([
-            Promise.all([
-                document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
-                heroImg && heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve()
-            ]),
-            new Promise((r) => setTimeout(r, 2800))
-        ]);
-        Promise.all([new Promise((r) => setTimeout(r, 900)), ready]).then(() => {
-            preloader.classList.add('zoom');
-            setTimeout(reveal, 520);                               // the site emerges as we fly through
-            setTimeout(() => preloader.classList.add('done'), 1100);
-            setTimeout(() => preloader.remove(), 1250);
-        });
+        const reveal = () => { if (revealed) return; revealed = true; body.classList.add('is-loaded'); };
+        // Two frames so the hero's starting state is painted before it moves; never waits more than 0.6s for the font
+        const go = () => requestAnimationFrame(() => requestAnimationFrame(reveal));
+        if (reduced || !document.fonts || !document.fonts.ready) { go(); return; }
+        Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(go);
     })();
 
     /* ================= Nav state, back-to-top and progress (no scroll listeners where avoidable) ================= */
@@ -365,16 +279,6 @@
 
     /* ================= Pointer effects (fine pointers only) ================= */
     if (finePointer && !reduced) {
-        // Magnetic: the icon leans toward the cursor and springs back when it leaves
-        $$('.magnetic').forEach((el) => {
-            el.addEventListener('pointermove', (e) => {
-                const r = el.getBoundingClientRect();
-                el.classList.add('is-held');
-                el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.35) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.35) + 'px)';
-            });
-            el.addEventListener('pointerleave', () => { el.classList.remove('is-held'); el.style.transform = ''; });
-        });
-
         // The photograph on the project card opens from the side the cursor came in on
         $$('.fts-card').forEach((card) => {
             const setOrigin = (e) => {
@@ -385,30 +289,6 @@
             card.addEventListener('pointerenter', setOrigin);
             card.addEventListener('pointerleave', setOrigin);
         });
-
-        // Flashlight: the hero's full-colour copy follows the cursor with a little inertia
-        (function () {
-            const hero = $('#top');
-            const lit = $('.hero-lit');
-            if (!hero || !lit) return;
-            let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, on = false;
-            const frame = () => {
-                cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
-                lit.style.setProperty('--lx', cx + 'px');
-                lit.style.setProperty('--ly', cy + 'px');
-                raf = (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) ? requestAnimationFrame(frame) : 0;
-            };
-            hero.addEventListener('pointermove', (e) => {
-                if (e.pointerType !== 'mouse') return;
-                const r = lit.getBoundingClientRect();
-                tx = e.clientX - r.left; ty = e.clientY - r.top;
-                if (!on) { on = true; cx = tx; cy = ty; hero.classList.add('is-lit'); }
-                if (!raf) raf = requestAnimationFrame(frame);
-            });
-            const off = () => { on = false; hero.classList.remove('is-lit'); };
-            hero.addEventListener('pointerleave', off);
-            new IntersectionObserver(([e]) => { if (!e.isIntersecting) off(); }).observe(hero);
-        })();
 
         // Spotlight: cards light their border where the cursor is
         $$('.spot').forEach((el) => {

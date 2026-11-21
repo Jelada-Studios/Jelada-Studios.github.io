@@ -113,12 +113,46 @@
         });
     })();
 
+    /* ================= Latest release (read from GitHub; without it the links lead to the release list) ================= */
+    (function () {
+        const box = $('[data-release]');
+        if (!box || !window.fetch) return;
+        const set = (sel, text) => { const el = $(sel, box); if (el) { el.textContent = text; el.removeAttribute('data-i18n'); } };
+        const locale = () => (document.documentElement.lang === 'tr' ? 'tr-TR' : 'en-GB');
+        fetch('https://api.github.com/repos/Jelada-Studios/fts-geology/releases?per_page=10', { headers: { Accept: 'application/vnd.github+json' } })
+            .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then((list) => {
+                const rel = (list || []).find((r) => !r.draft);
+                if (!rel) return;
+                const jars = (rel.assets || []).filter((a) => /\.jar$/i.test(a.name) && !/-(slim|sources)\.jar$/i.test(a.name));
+                const jar = jars[0];
+                set('[data-rel-ver]', String(rel.tag_name || rel.name || '').replace(/^v/, ''));
+                const pre = $('[data-rel-pre]', box);
+                if (pre) pre.hidden = !rel.prerelease;
+                if (rel.published_at) set('[data-rel-date]', new Date(rel.published_at).toLocaleDateString(locale(), { year: 'numeric', month: 'short', day: 'numeric' }));
+                if (!jar) return;
+                set('[data-rel-size]', (jar.size / 1048576).toFixed(1) + ' MB');
+                set('[data-rel-dl]', jars.reduce((n, a) => n + (a.download_count || 0), 0).toLocaleString(locale()));
+                const link = $('[data-rel-jar]', box);
+                if (link && jar.browser_download_url) link.href = jar.browser_download_url;
+                const sum = /^sha256:([0-9a-f]{64})$/i.exec(jar.digest || '');
+                const btn = $('[data-rel-sha]', box);
+                if (sum && btn) {
+                    set('[data-rel-sha-text]', sum[1]);
+                    btn.setAttribute('data-copy', sum[1]);
+                    btn.disabled = false;
+                }
+            })
+            .catch(() => {});
+    })();
+
     /* ================= Copy buttons ================= */
     $$('[data-copy]').forEach((btn) => {
-        const row = btn.closest('.cmd');
+        const row = btn.closest('.cmd') || btn;
         let timer = 0;
         btn.addEventListener('click', async () => {
             const text = btn.getAttribute('data-copy');
+            if (!text) return;
             let ok = false;
             try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
                 // Older browsers: select the text in a hidden field and copy that

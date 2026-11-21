@@ -14,8 +14,6 @@
                 d.setAttribute('data-theme', t);
             } catch (e) { d.setAttribute('data-theme', 'dark'); }
             d.classList.add('js');
-            // The logo preloader plays once per browser session, on whichever page you land on first
-            try { if (sessionStorage.getItem('jelada:pl')) d.classList.add('no-pl'); } catch (e) {}
             // Turkish needs the latin-ext font subset (ğ ş İ): fetch it up front so the first paint does not swap
             try {
                 var l = localStorage.getItem('lang') || navigator.language || '';
@@ -30,7 +28,6 @@
             setTimeout(function () {
                 if (window.__siteReady) return;
                 if (document.body) document.body.classList.add('is-loaded');
-                var p = document.getElementById('preloader'); if (p) p.remove();
                 [].forEach.call(document.querySelectorAll('[data-reveal], .sec-rule'), function (e) { e.classList.add('in'); });
             }, 6000);
         })();
@@ -69,8 +66,8 @@
           imagesrcset="/assets/img/mod/mountain-valley-640.avif 640w, /assets/img/mod/mountain-valley-1280.avif 1280w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">
 
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=3a7d5ec4">
-    <link rel="stylesheet" href="/assets/css/site.css?v=722176f7">
-    <link rel="stylesheet" href="/assets/css/fts.css?v=faeb54eb">
+    <link rel="stylesheet" href="/assets/css/site.css?v=b862aace">
+    <link rel="stylesheet" href="/assets/css/fts.css?v=1af195fb">
 
     <script type="application/ld+json">
 {
@@ -154,7 +151,7 @@
 
     <noscript>
         <style>
-            #preloader, #progress, #toTop, #mobileMenu { display: none !important; }
+            #progress, #toTop, #mobileMenu { display: none !important; }
         </style>
     </noscript>
 </head>
@@ -164,10 +161,6 @@
         <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
     </svg>
-
-    <div id="preloader" aria-hidden="true">
-        <img src="/ftsgeologylogo.svg" alt="" width="132" height="120" class="pl-mark">
-    </div>
 
     <div id="progress" aria-hidden="true"></div>
 
@@ -748,17 +741,43 @@
 
                     <p data-reveal="up" style="--reveal-delay:120ms" class="text-sm text-rawgray leading-relaxed" data-i18n="g.s5.lic">License: GNU GPL-3.0 from 0.11. Versions up to 0.10 were MIT.</p>
 
-                    <div data-reveal="up" style="--reveal-delay:160ms" class="flex flex-wrap gap-4 items-center">
-                        <a href="https://www.curseforge.com/minecraft/mc-mods/fts-geology" data-cf class="cta-sweep inline-block border-2 border-purewhite bg-purewhite text-black px-8 py-4 uppercase font-bold tracking-widest hover:bg-transparent hover:text-purewhite transition-colors duration-300">
-                            <span data-i18n="g.cta.download">Download</span>
-                        </a>
-                        <a href="https://github.com/Jelada-Studios/fts-geology/wiki" target="_blank" rel="noopener noreferrer" class="inline-block border-2 border-line text-rawgray px-8 py-4 uppercase font-bold tracking-widest hover:border-purewhite hover:text-purewhite transition-colors duration-300">
-                            <span data-i18n="g.cta.wiki">Wiki</span>
-                        </a>
-                        <a href="https://github.com/Jelada-Studios/fts-geology" target="_blank" rel="noopener noreferrer" class="inline-block border-2 border-line text-rawgray px-8 py-4 uppercase font-bold tracking-widest hover:border-purewhite hover:text-purewhite transition-colors duration-300">
-                            <span data-i18n="g.cta.source">Source</span>
-                        </a>
+                    <div data-reveal="up" style="--reveal-delay:160ms" class="rel" data-release>
+                        <div class="rel-top">
+                            <p class="rel-label" data-i18n="g.rel.latest">Latest release</p>
+                            <p class="rel-ver"><span data-rel-ver>0.12.0</span> <span class="rel-pre" data-rel-pre hidden data-i18n="g.rel.beta">Beta</span></p>
+                        </div>
+                        <dl class="rel-meta">
+                            <div><dt data-i18n="g.rel.date">Released</dt><dd data-rel-date>-</dd></div>
+                            <div><dt data-i18n="g.rel.size">Size</dt><dd data-rel-size>-</dd></div>
+                            <div><dt data-i18n-html="g.rel.dl"><span lang="en">GitHub</span> downloads</dt><dd data-rel-dl>-</dd></div>
+                        </dl>
+                        <div class="rel-actions">
+                            <a href="https://github.com/Jelada-Studios/fts-geology/releases" data-rel-jar class="rel-btn rel-btn-main">
+                                <span data-i18n="g.rel.get">Download the jar</span>
+                            </a>
+                            <a href="https://www.curseforge.com/minecraft/mc-mods/fts-geology" data-cf class="rel-btn">
+                                <span>CurseForge</span>
+                            </a>
+                        </div>
+                        <div class="rel-sum">
+                            <span class="rel-sum-k">SHA-256</span>
+                            <button type="button" class="rel-sum-v" data-rel-sha data-copy="" disabled><span data-rel-sha-text data-i18n="g.rel.nosum">On the release page</span></button>
+                        </div>
+                        <details class="rel-verify">
+                            <summary data-i18n="g.rel.how">How to check your download</summary>
+                            <ol>
+                                <li data-i18n-html="g.rel.v1">.</li>
+                                <li data-i18n-html="g.rel.v2">.</li>
+                                <li data-i18n-html="g.rel.v3">.</li>
+                            </ol>
+                        </details>
+                        <p class="rel-more"><a href="/fts-geology/changes/" data-i18n="g.rel.changes">All versions and what changed</a></p>
                     </div>
+                    <p data-reveal="up" class="rel-links">
+                        <a href="https://github.com/Jelada-Studios/fts-geology/wiki" target="_blank" rel="noopener noreferrer" data-i18n="g.cta.wiki">Wiki</a>
+                        <a href="https://github.com/Jelada-Studios/fts-geology" target="_blank" rel="noopener noreferrer" data-i18n="g.cta.source">Source</a>
+                        <a href="https://github.com/Jelada-Studios/fts-geology/issues" target="_blank" rel="noopener noreferrer" data-i18n="g.rel.issues">Report a bug</a>
+                    </p>
 
                     <div data-reveal="up" class="flex flex-col gap-4">
                         <h3 class="text-2xl font-bold uppercase tracking-tight" data-i18n="g.s5.compat">Compatibility</h3>
@@ -897,8 +916,13 @@
 
             <div class="foot-mark" aria-hidden="true"><span data-reveal="chars"><span data-chars>Jelada</span></span></div>
 
-            <div class="w-full border-t border-line pt-8 flex justify-center font-mono text-xs text-faint uppercase">
-                <p>&copy; <span id="year">2026</span> Jelada Studios. <span data-i18n="footer.copy">All rights reserved.</span></p>
+            <div class="w-full border-t border-line pt-8 flex flex-col items-center font-mono text-xs text-faint uppercase">
+                <p>&copy; <span id="year">2026</span> <span lang="en">Jelada Studios</span>. <span data-i18n="footer.copy">All rights reserved.</span></p>
+                <nav class="foot-legal" aria-label="Legal">
+                    <a href="/fts-geology/changes/" data-i18n="foot.versions">Versions</a>
+                    <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+                    <a href="/.well-known/security.txt" data-i18n="foot.security">Security</a>
+                </nav>
             </div>
         </div>
     </footer>
@@ -1006,6 +1030,20 @@
                 'g.s5.tag': '// GET IT',
                 'g.s5.title': 'Version<br>0.11.0',
                 'g.s5.upd': 'Last updated for 0.11.0, October 2026.',
+                'g.rel.latest': 'Latest release',
+                'g.rel.beta': 'Beta',
+                'g.rel.date': 'Released',
+                'g.rel.size': 'Size',
+                'g.rel.dl': '<span lang="en">GitHub</span> downloads',
+                'g.rel.get': 'Download the jar',
+                'g.rel.nosum': 'On the release page',
+                'g.rel.copysum': 'Copy',
+                'g.rel.how': 'How to check your download',
+                'g.rel.v1': 'Every jar is built from the public source by GitHub Actions, not on anyone&rsquo;s computer.',
+                'g.rel.v2': 'Compare the SHA-256 above with your file: <code>certutil -hashfile fts-geology-&lt;version&gt;.jar SHA256</code> on Windows, <code>sha256sum</code> on Linux and macOS.',
+                'g.rel.v3': 'To see where it was built, run <code>gh attestation verify fts-geology-&lt;version&gt;.jar --repo Jelada-Studios/fts-geology</code> with the <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>.',
+                'g.rel.changes': 'All versions and what changed',
+                'g.rel.issues': 'Report a bug',
                 'g.s5.req': 'FT’s Geology 0.11.0 for Minecraft 1.20.1, Forge 47 or newer, Java 17. No required mods. A NeoForge 1.21.1 version is coming soon.',
                 'g.s5.lic': 'License: GNU GPL-3.0 from 0.11. Versions up to 0.10 were MIT.',
                 'g.tag.nodeps': 'No required mods',
@@ -1035,6 +1073,9 @@
                 'g.a5': 'Yes. Damage depends on a build’s material and foundation, and foundations, base isolation and bracing help. The config option <code class="font-mono text-purewhite">quakesBreakBuilds</code> turns it off.',
                 'contact.tag': '// CONNECT',
                 'footer.copy': 'All rights reserved.',
+                'foot.versions': 'Versions',
+                'foot.privacy': 'Privacy',
+                'foot.security': 'Security',
                 'g.copy': 'Copy',
                 'g.copied': 'Copied'
             },
@@ -1134,6 +1175,20 @@
                 'g.s5.tag': '// İNDİR',
                 'g.s5.title': 'Sürüm<br>0.11.0',
                 'g.s5.upd': '0.11.0 için güncellendi, Ekim 2026.',
+                'g.rel.latest': 'Son sürüm',
+                'g.rel.beta': 'Beta',
+                'g.rel.date': 'Yayın tarihi',
+                'g.rel.size': 'Boyut',
+                'g.rel.dl': '<span lang="en">GitHub</span> indirmeleri',
+                'g.rel.get': 'Jar dosyasını indir',
+                'g.rel.nosum': 'Sürüm sayfasında',
+                'g.rel.copysum': 'Kopyala',
+                'g.rel.how': 'İndirdiğin dosyayı nasıl doğrularsın',
+                'g.rel.v1': 'Her jar, kimsenin bilgisayarında değil, GitHub Actions&rsquo;ta açık kaynak koddan derlenir.',
+                'g.rel.v2': 'Yukarıdaki SHA-256&rsquo;yı kendi dosyanınkiyle karşılaştır: Windows&rsquo;ta <code>certutil -hashfile fts-geology-&lt;sürüm&gt;.jar SHA256</code>, Linux ve macOS&rsquo;ta <code>sha256sum</code>.',
+                'g.rel.v3': 'Nerede derlendiğini görmek için <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a> ile <code>gh attestation verify fts-geology-&lt;sürüm&gt;.jar --repo Jelada-Studios/fts-geology</code> komutunu çalıştır.',
+                'g.rel.changes': 'Tüm sürümler ve değişenler',
+                'g.rel.issues': 'Hata bildir',
                 'g.s5.req': 'FT’s Geology 0.11.0: Minecraft 1.20.1, Forge 47 ya da üstü, Java 17. Zorunlu mod yok. NeoForge 1.21.1 sürümü yakında geliyor.',
                 'g.s5.lic': 'Lisans: 0.11’den itibaren GNU GPL-3.0. 0.10’a kadar olan sürümler MIT idi.',
                 'g.tag.nodeps': 'Zorunlu mod yok',
@@ -1163,14 +1218,16 @@
                 'g.a5': 'Evet. Hasar, yapının malzemesine ve temeline bağlıdır; temel, taban izolasyonu ve çapraz destekler işe yarar. <code class="font-mono text-purewhite">quakesBreakBuilds</code> yapılandırma seçeneği bunu kapatır.',
                 'contact.tag': '// İLETİŞİM',
                 'footer.copy': 'Tüm hakları saklıdır.',
+                'foot.versions': 'Sürümler',
+                'foot.privacy': 'Gizlilik',
+                'foot.security': 'Güvenlik',
                 'g.copy': 'Kopyala',
                 'g.copied': 'Kopyalandı'
             }
         };
     </script>
-    <script src="/assets/js/vendor/lenis.min.js?v=18ec2868" defer></script>
-    <script src="/assets/js/site.js?v=27ba293a" defer></script>
-    <script src="/assets/js/fts.js?v=348e87a6" defer></script>
+    <script src="/assets/js/site.js?v=82746b13" defer></script>
+    <script src="/assets/js/fts.js?v=6ca50df2" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6120cb4a1eba44138483f33ec8c89895"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

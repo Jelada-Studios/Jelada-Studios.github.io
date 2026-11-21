@@ -1,0 +1,62 @@
+/* Plain reading pages (versions, privacy). They share the site's tokens, nav and footer from site.css;
+   this file only sets the reading column, the version list and the small page footer. Nothing here
+   moves except the shared reveal, so the pages read the same with motion turned off. */
+
+.doc { padding: 9rem var(--pad-x) 6rem; }
+.doc-col { max-width: 46rem; margin-inline: auto; }
+.doc-back {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2.5rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgb(var(--c-accent)); transition: color 0.3s ease;
+}
+.doc-back:hover { color: rgb(var(--c-fg)); }
+.doc-back svg { width: 0.9rem; height: 0.9rem; }
+.doc-tag { font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--c-accent)); margin-bottom: 1rem; }
+.doc-title { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 700; text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 1.75rem; }
+.doc-lead { font-size: 1.125rem; line-height: 1.7; color: rgb(var(--c-muted)); border-left: 4px solid rgb(var(--c-line)); padding-left: 1.5rem; max-width: 40rem; }
+.doc-lead a, .doc-body a { color: rgb(var(--c-fg)); text-decoration: underline; text-decoration-color: rgb(var(--c-accent)); text-underline-offset: 3px; }
+
+/* Body copy (privacy) */
+.doc-body { margin-top: 4rem; display: grid; gap: 3rem; }
+.doc-body h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.9rem; }
+.doc-body p, .doc-body li { color: rgb(var(--c-muted)); line-height: 1.75; }
+.doc-body ul { display: grid; gap: 0.6rem; padding-left: 1.1rem; list-style: square; }
+.doc-body li::marker { color: rgb(var(--c-accent)); }
+.doc-body code { font-family: "JetBrains Mono", monospace; font-size: 0.875em; color: rgb(var(--c-fg)); }
+.doc-note { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--c-faint)); }
+
+/* Version list: a rule down the left, one stop per release */
+.vers { margin-top: 4.5rem; border-left: 1px solid rgb(var(--c-line)); }
+.ver { position: relative; padding: 0 0 3.25rem 2rem; }
+.ver::before {
+    content: ""; position: absolute; left: -5px; top: 0.55rem; width: 9px; height: 9px;
+    background: rgb(var(--c-bg)); border: 1px solid rgb(var(--c-faint));
+}
+.ver.is-next::before { background: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); }
+.ver-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+.ver-num { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.ver-chip {
+    font-family: "JetBrains Mono", monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgb(var(--c-muted)); border: 1px solid rgb(var(--c-line)); padding: 0.2rem 0.5rem;
+}
+.ver.is-next .ver-chip { color: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); }
+.ver-date { font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; color: rgb(var(--c-faint)); font-variant-numeric: tabular-nums; }
+.ver p { color: rgb(var(--c-muted)); line-height: 1.7; max-width: 40rem; }
+.ver ul { margin-top: 1rem; display: grid; gap: 0.5rem; padding-left: 1.1rem; list-style: square; color: rgb(var(--c-muted)); line-height: 1.65; }
+.ver li::marker { color: rgb(var(--c-accent)); }
+.ver-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.ver-links a, .doc-links a {
+    font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgb(var(--c-muted)); border-bottom: 1px solid rgb(var(--c-line)); padding-bottom: 2px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+.ver-links a:hover, .doc-links a:hover { color: rgb(var(--c-fg)); border-color: rgb(var(--c-accent)); }
+.doc-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+
+/* Small footer shared by the reading pages */
+.doc-foot { border-top: 2px solid rgb(var(--c-line)); background: rgb(var(--c-surface)); padding: 3rem var(--pad-x); }
+.doc-foot-in { max-width: 80rem; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: center; justify-content: space-between; }
+.doc-foot a, .doc-foot p { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--c-faint)); }
+.doc-foot a { transition: color 0.3s ease; }
+.doc-foot a:hover { color: rgb(var(--c-fg)); }
+.doc-foot nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }

@@ -214,15 +214,13 @@ html.js .thermal-ramp[data-reveal]:not(.in) { opacity: 1; }
     position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 2px solid rgb(var(--c-line)); margin: 0;
     background: repeating-linear-gradient(45deg, rgb(var(--c-surface)), rgb(var(--c-surface)) 10px, rgb(var(--c-bg)) 10px, rgb(var(--c-bg)) 20px);
 }
-.photo-inner { position: absolute; inset: -7% 0; }
+.photo-inner { position: absolute; inset: 0; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo-cap { margin-top: 0.9rem; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--c-faint)); line-height: 1.6; }
 @keyframes photoOpen { from { clip-path: inset(9% 9% 9% 9%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes photoDrift { from { transform: translate3d(0, -5%, 0) scale(1.06); } to { transform: translate3d(0, 5%, 0) scale(1.06); } }
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
         .photo { animation: photoOpen linear both; animation-timeline: view(block); animation-range: entry 0% entry 85%; }
-        .photo-inner { animation: photoDrift linear both; animation-timeline: view(block); animation-range: cover 0% cover 100%; }
     }
 }
 
@@ -295,6 +293,46 @@ html.js .thermal-ramp[data-reveal]:not(.in) { opacity: 1; }
 .cmd-state { opacity: 0; transition: opacity 0.25s ease; }
 .cmd:hover .cmd-state, .cmd-copy:focus-visible .cmd-state, .cmd.is-copied .cmd-state { opacity: 1; }
 @media (hover: none) { .cmd-copy .ic, .cmd-state { opacity: 0.75; transform: none; } }
+
+/* ===== Get it: the latest release, read from GitHub (the page works without it: links lead to the release list) ===== */
+.rel { border: 2px solid rgb(var(--c-line)); background: rgb(var(--c-bg) / 0.6); padding: 1.5rem; display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .rel { padding: 2rem; } }
+.rel-label { font-family: "JetBrains Mono", monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-faint)); }
+.rel-ver { margin-top: 0.35rem; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.rel-pre { font-family: "JetBrains Mono", monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-accent)); border: 1px solid rgb(var(--c-accent)); padding: 0.2rem 0.5rem; }
+.rel-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid rgb(var(--c-line)); }
+@media (max-width: 479px) { .rel-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rel-meta dt { font-family: "JetBrains Mono", monospace; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--c-faint)); }
+.rel-meta dd { margin: 0.3rem 0 0; font-family: "JetBrains Mono", monospace; font-size: 0.9375rem; color: rgb(var(--c-fg)); font-variant-numeric: tabular-nums; }
+.rel-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.rel-btn {
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0.95rem 1.5rem;
+    border: 2px solid rgb(var(--c-line)); color: rgb(var(--c-fg)); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem;
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.5s var(--ease-out);
+}
+.rel-btn:hover { border-color: rgb(var(--c-fg)); }
+.rel-btn:active { transform: translateY(1px) scale(0.99); }
+.rel-btn-main { background: rgb(var(--c-fg)); border-color: rgb(var(--c-fg)); color: rgb(var(--c-bg)); }
+.rel-btn-main:hover { background: transparent; color: rgb(var(--c-fg)); }
+.rel-sum { display: grid; gap: 0.4rem; }
+.rel-sum-k { font-family: "JetBrains Mono", monospace; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--c-faint)); }
+.rel-sum-v {
+    text-align: left; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; line-height: 1.55; color: rgb(var(--c-muted));
+    word-break: break-all; padding: 0.6rem 0.75rem; background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-line));
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+.rel-sum-v:not(:disabled):hover { color: rgb(var(--c-fg)); border-color: rgb(var(--c-accent)); cursor: copy; }
+.rel-sum-v.is-copied { border-color: rgb(var(--c-accent)); color: rgb(var(--c-fg)); }
+.rel-verify summary { cursor: pointer; list-style: none; font-size: 0.9375rem; font-weight: 700; color: rgb(var(--c-fg)); display: flex; align-items: center; gap: 0.6rem; }
+.rel-verify summary::-webkit-details-marker { display: none; }
+.rel-verify summary::before { content: "+"; font-family: "JetBrains Mono", monospace; color: rgb(var(--c-accent)); transition: transform 0.4s var(--ease-out); display: inline-block; }
+.rel-verify[open] summary::before { transform: rotate(45deg); }
+.rel-verify ol { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; list-style: decimal; color: rgb(var(--c-muted)); font-size: 0.9375rem; line-height: 1.6; }
+.rel-verify code, .rel-verify a { font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; color: rgb(var(--c-fg)); word-break: break-word; }
+.rel-verify a { text-decoration: underline; text-underline-offset: 3px; }
+.rel-more a, .rel-links a { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--c-muted)); border-bottom: 1px solid rgb(var(--c-line)); padding-bottom: 2px; transition: color 0.3s ease, border-color 0.3s ease; }
+.rel-more a:hover, .rel-links a:hover { color: rgb(var(--c-fg)); border-color: rgb(var(--c-accent)); }
+.rel-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
 /* ===== Reduced motion: finished pictures, no movement ===== */
 @media (prefers-reduced-motion: reduce) {

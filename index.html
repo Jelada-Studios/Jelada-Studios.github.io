@@ -14,8 +14,6 @@
                 d.setAttribute('data-theme', t);
             } catch (e) { d.setAttribute('data-theme', 'dark'); }
             d.classList.add('js');
-            // The logo preloader plays once per browser session
-            try { if (sessionStorage.getItem('jelada:pl')) d.classList.add('no-pl'); } catch (e) {}
             // Turkish needs the latin-ext font subset (ğ ş İ): fetch it up front so the first paint does not swap
             try {
                 var l = localStorage.getItem('lang') || navigator.language || '';
@@ -30,7 +28,6 @@
             setTimeout(function () {
                 if (window.__siteReady) return;
                 if (document.body) document.body.classList.add('is-loaded');
-                var p = document.getElementById('preloader'); if (p) p.remove();
                 [].forEach.call(document.querySelectorAll('[data-reveal], .sec-rule'), function (e) { e.classList.add('in'); });
             }, 6000);
         })();
@@ -73,7 +70,7 @@
 
     <!-- Utility CSS is compiled ahead of time (npm run build:css); site.css is hand-written -->
     <link rel="stylesheet" href="assets/css/tailwind.css?v=3a7d5ec4">
-    <link rel="stylesheet" href="assets/css/site.css?v=722176f7">
+    <link rel="stylesheet" href="assets/css/site.css?v=b862aace">
 
     <!-- Structured Data (SEO) -->
     <script type="application/ld+json">
@@ -158,17 +155,12 @@
     <!-- Graceful degradation if JS is disabled -->
     <noscript>
         <style>
-            #preloader, #progress, #toTop { display: none !important; }
+            #progress, #toTop { display: none !important; }
             #mobileMenu { display: none !important; }
         </style>
     </noscript>
 </head>
 <body class="antialiased">
-
-    <!-- Preloader -->
-    <div id="preloader" aria-hidden="true">
-        <img src="assets/img/logo.svg" alt="" width="148" height="148" class="pl-mark">
-    </div>
 
     <div id="progress" aria-hidden="true"></div>
 
@@ -245,14 +237,6 @@
                         <source type="image/webp" srcset="assets/img/shot-800.webp 800w, assets/img/shot-1280.webp 1280w, assets/img/shot-1600.webp 1600w" sizes="100vw">
                         <img src="test2.jpg" alt="" width="1600" height="901" decoding="async" fetchpriority="high" class="hero-img">
                     </picture>
-                    <!-- Flashlight: a full-colour copy of the street, visible only through a soft circle that follows the cursor -->
-                    <div class="hero-lit" aria-hidden="true">
-                        <picture>
-                            <source type="image/avif" srcset="assets/img/shot-800.avif 800w, assets/img/shot-1280.avif 1280w, assets/img/shot-1600.avif 1600w" sizes="100vw">
-                            <source type="image/webp" srcset="assets/img/shot-800.webp 800w, assets/img/shot-1280.webp 1280w, assets/img/shot-1600.webp 1600w" sizes="100vw">
-                            <img src="test2.jpg" alt="" width="1600" height="901" decoding="async" fetchpriority="low">
-                        </picture>
-                    </div>
                     <div class="hero-tint"></div>
                 </div>
             </div>
@@ -464,8 +448,12 @@
 
             <div class="foot-mark" aria-hidden="true"><span data-reveal="chars"><span data-chars>Jelada</span></span></div>
 
-            <div class="w-full border-t border-line pt-8 flex justify-center font-mono text-xs text-faint uppercase">
-                <p>&copy; <span id="year">2026</span> Jelada Studios. <span data-i18n="footer.copy">All rights reserved.</span></p>
+            <div class="w-full border-t border-line pt-8 flex flex-col items-center font-mono text-xs text-faint uppercase">
+                <p>&copy; <span id="year">2026</span> <span lang="en">Jelada Studios</span>. <span data-i18n="footer.copy">All rights reserved.</span></p>
+                <nav class="foot-legal" aria-label="Legal">
+                    <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+                    <a href="/.well-known/security.txt" data-i18n="foot.security">Security</a>
+                </nav>
             </div>
         </div>
     </footer>
@@ -498,7 +486,10 @@
                 'role.o1': 'Game Director', 'role.o2': 'Lead Level Designer', 'role.o3': 'Game Writer',
                 'role.e1': 'SFX Artist', 'role.e2': 'Narrative Designer',
                 'contact.tag': '// CONNECT',
-                'footer.copy': 'All rights reserved.'
+                'footer.copy': 'All rights reserved.',
+                'foot.versions': 'Versions',
+                'foot.privacy': 'Privacy',
+                'foot.security': 'Security'
             },
             tr: {
                 'nav.about': 'Hakkımızda', 'nav.games': 'Oyunlar', 'nav.projects': 'Projeler', 'nav.team': 'Ekip', 'nav.contact': 'İletişim',
@@ -521,12 +512,14 @@
                 'role.o1': 'Oyun Yönetmeni', 'role.o2': 'Baş Bölüm Tasarımcısı', 'role.o3': 'Oyun Yazarı',
                 'role.e1': 'Ses Efekti Sanatçısı', 'role.e2': 'Anlatı Tasarımcısı',
                 'contact.tag': '// İLETİŞİM',
-                'footer.copy': 'Tüm hakları saklıdır.'
+                'footer.copy': 'Tüm hakları saklıdır.',
+                'foot.versions': 'Sürümler',
+                'foot.privacy': 'Gizlilik',
+                'foot.security': 'Güvenlik'
             }
         };
     </script>
-    <script src="assets/js/vendor/lenis.min.js?v=18ec2868" defer></script>
-    <script src="assets/js/site.js?v=27ba293a" defer></script>
+    <script src="assets/js/site.js?v=82746b13" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6120cb4a1eba44138483f33ec8c89895"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

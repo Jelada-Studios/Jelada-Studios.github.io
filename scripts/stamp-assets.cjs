@@ -7,7 +7,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
-const pages = ['index.html', 'fts-geology/index.html'];
+const pages = ['index.html', 'fts-geology/index.html', 'fts-geology/changes/index.html', 'privacy/index.html'];
 const link = /((?:href|src)=")(\/?assets\/(?:css|js)\/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")/g;
 
 for (const page of pages) {
