@@ -33,8 +33,8 @@
         })();
     </script>
 
-    <title>FT's Geology 0.11: plate tectonics for Minecraft | Jelada Studios</title>
-    <meta name="description" content="A Minecraft mod that builds the world from plate tectonics: real mountains, earthquakes from faults, volcanoes, rivers and regional rain. Forge 1.20.1.">
+    <title>FT's Geology 0.12: plate tectonics and volcanoes for Minecraft | Jelada Studios</title>
+    <meta name="description" content="A Minecraft mod that builds the world from plate tectonics: real mountains, rivers that cut their valleys, earthquakes from faults, volcanoes that erupt in their own style, and Yellowstone. Forge 1.20.1.">
     <meta name="author" content="Jelada Studios">
     <meta name="keywords" content="FT's Geology, Minecraft mod, plate tectonics, earthquake mod, volcano mod, geyser mod, terrain mod, world type, Forge 1.20.1, Jelada Studios">
     <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
@@ -46,8 +46,8 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Jelada Studios">
-    <meta property="og:title" content="FT&rsquo;s Geology 0.11: plate tectonics for Minecraft">
-    <meta property="og:description" content="A Minecraft mod that builds the world from plate tectonics: real mountains, earthquakes from faults, volcanoes, rivers and regional rain. Forge 1.20.1.">
+    <meta property="og:title" content="FT&rsquo;s Geology 0.12: plate tectonics and volcanoes for Minecraft">
+    <meta property="og:description" content="A Minecraft mod that builds the world from plate tectonics: real mountains, rivers that cut their valleys, earthquakes from faults, volcanoes that erupt in their own style, and Yellowstone. Forge 1.20.1.">
     <meta property="og:url" content="https://jeladastudios.com/fts-geology/">
     <meta property="og:image" content="https://jeladastudios.com/assets/img/og-fts.jpg">
     <meta property="og:image:width" content="1200">
@@ -55,8 +55,8 @@
     <meta property="og:image:alt" content="A river valley between snowy peaks">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FT&rsquo;s Geology 0.11: plate tectonics for Minecraft">
-    <meta name="twitter:description" content="A Minecraft mod that builds the world from plate tectonics: real mountains, earthquakes from faults, volcanoes, rivers and regional rain. Forge 1.20.1.">
+    <meta name="twitter:title" content="FT&rsquo;s Geology 0.12: plate tectonics and volcanoes for Minecraft">
+    <meta name="twitter:description" content="A Minecraft mod that builds the world from plate tectonics: real mountains, rivers that cut their valleys, earthquakes from faults, volcanoes that erupt in their own style, and Yellowstone. Forge 1.20.1.">
     <meta name="twitter:image" content="https://jeladastudios.com/assets/img/og-fts.jpg">
 
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" crossorigin>
@@ -74,10 +74,10 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "FT's Geology",
-  "softwareVersion": "0.11.0",
+  "softwareVersion": "0.12.0-beta.1",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Minecraft Java Edition 1.20.1 (Forge 47+)",
-  "description": "A Minecraft mod that builds the world from plate tectonics: real mountains, earthquakes from faults, volcanoes, rivers and regional rain. Forge 1.20.1.",
+  "description": "A Minecraft mod that builds the world from plate tectonics: real mountains, rivers that cut their valleys, earthquakes from faults, volcanoes that erupt in their own style, and Yellowstone. Forge 1.20.1.",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/fts-geology",
   "url": "https://jeladastudios.com/fts-geology/",
@@ -97,7 +97,7 @@
     "name": "Jelada Studios",
     "url": "https://jeladastudios.com/"
   },
-  "dateModified": "2026-10-10"
+  "dateModified": "2026-11-22"
 }
     </script>
     <script type="application/ld+json">
@@ -110,15 +110,15 @@
       "name": "Do I need a new world?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, for the terrain. A world made with an older version keeps its own terrain, in new chunks too. Earthquakes, volcanoes, weather, gases and instruments work in it."
+        "text": "Yes, for the terrain: the relief world, Yellowstone and the new rivers and lakes. A world made with 0.11 keeps its own terrain, in new chunks too. Earthquakes, volcanoes, weather, heating and instruments work in it."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it work with Terralith? With Biomes O' Plenty or Tectonic?",
+      "name": "Does it work with Terralith? With Biomes O' Plenty, Tectonic or TerraFirmaCraft?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. With Terralith, the mod's world stays the default and Terralith's biomes grow on its terrain. With Biomes O' Plenty or Tectonic (and TerraBlender or BYG), the vanilla world stays the default. Pick FT's Geology under World Type."
+        "text": "Yes. With Terralith or Biomes O' Plenty, the relief world stays the default and their biomes grow on its terrain. With Tectonic or TerraFirmaCraft, the vanilla world stays the default; pick FT's Geology under World Type."
       }
     },
     {
@@ -126,7 +126,7 @@
       "name": "Does it need any other mod?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It has no required mods. It also works with TerraFirmaCraft, Distant Horizons, Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids and Oculus."
+        "text": "No. It has no required mods. It also works with Distant Horizons, Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids, C2ME, Chunky and Oculus."
       }
     },
     {
@@ -134,7 +134,7 @@
       "name": "Is there a NeoForge version?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A NeoForge 1.21.1 version is coming soon."
+        "text": "The 0.12 beta is for Forge 1.20.1. The NeoForge 1.21.1 version follows about a week after the Forge release; until then, 0.11.3 is on NeoForge."
       }
     },
     {
@@ -142,7 +142,23 @@
       "name": "Do earthquakes break my builds?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Damage depends on a build's material and foundation, and foundations, base isolation and bracing help. The config option quakesBreakBuilds turns it off."
+        "text": "They can. Damage depends on a build's material and foundation. A Seismic Isolator under a building carries it through shaking and fault slips in one piece. The config option quakesBreakBuilds turns damage off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will a volcano wreck my base?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ordinary volcano erupts every so often, and its bombs and flows burn and break what is close. Yellowstone's eruption and the Plinian eruptions of large stratovolcanoes are off by default; a server owner can turn them on in fts_geology.toml."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is it a beta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The eruption clouds and the larger world ask more of a computer, and that differs from one machine and modpack to the next. The Eruptions page under Mods, FT's Geology, Config has Performance, Balanced and Quality presets. Tell us how it runs on yours."
       }
     }
   ]
@@ -282,7 +298,7 @@
                         <span class="trailer-label" data-i18n="g.trailer">Watch the trailer</span>
                     </a>
                 </div>
-                <figcaption class="fts-hero-cap">0.11.0 &middot; Forge 1.20.1</figcaption>
+                <figcaption class="fts-hero-cap">0.12.0-beta.1 &middot; Forge 1.20.1</figcaption>
             </figure>
         </div>
     </header>
@@ -559,9 +575,10 @@
                 <p data-reveal="up" style="--reveal-delay:140ms" class="text-lg text-rawgray leading-relaxed mb-5" data-i18n="g.s4.body">
                     In the real world you do not get to choose the shape of a volcano. Thick, sticky magma above a subduction zone piles into a steep layered cone. Runny magma from a hotspot spreads into a vast gentle shield, or blows its roof off and leaves a caldera. You can tell where you are standing by the mountain.
                 </p>
-                <p data-reveal="up" style="--reveal-delay:200ms" class="text-lg text-rawgray leading-relaxed" data-i18n="g.s4.v">
+                <p data-reveal="up" style="--reveal-delay:200ms" class="text-lg text-rawgray leading-relaxed mb-5" data-i18n="g.s4.v">
                     There are four types (stratovolcano, shield, caldera and fissure), three sizes and three states: active, dormant and extinct.
                 </p>
+                <p data-reveal="up" style="--reveal-delay:260ms" class="text-lg text-rawgray leading-relaxed" data-i18n-html="g.s4.ys">.</p>
             </div>
 
             <!-- The four profiles, at the same scale. They rise from the ground line when the figure arrives. -->
@@ -674,7 +691,9 @@
                     <li data-reveal="up" style="--reveal-delay:0ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line" data-i18n="g.gp.1">.</li>
                     <li data-reveal="up" style="--reveal-delay:70ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line" data-i18n="g.gp.2">.</li>
                     <li data-reveal="up" style="--reveal-delay:140ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line" data-i18n="g.gp.3">.</li>
-                    <li data-reveal="up" style="--reveal-delay:210ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line border-b-2" data-i18n="g.gp.4">.</li>
+                    <li data-reveal="up" style="--reveal-delay:210ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line" data-i18n="g.gp.4">.</li>
+                    <li data-reveal="up" style="--reveal-delay:280ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line" data-i18n="g.gp.5">.</li>
+                    <li data-reveal="up" style="--reveal-delay:350ms" class="text-lg text-rawgray leading-relaxed py-5 border-t-2 border-line border-b-2" data-i18n="g.gp.6">.</li>
                 </ul>
             </div>
             <div class="lg:col-span-5">
@@ -709,6 +728,8 @@
                 <li data-reveal="up" style="--reveal-delay:250ms" class="chip" data-i18n="g.i6">.</li>
                 <li data-reveal="up" style="--reveal-delay:300ms" class="chip" data-i18n="g.i7">.</li>
                 <li data-reveal="up" style="--reveal-delay:350ms" class="chip" data-i18n="g.i8">.</li>
+                <li data-reveal="up" style="--reveal-delay:400ms" class="chip" data-i18n="g.i9">.</li>
+                <li data-reveal="up" style="--reveal-delay:450ms" class="chip" data-i18n="g.i10">.</li>
             </ul>
             <p data-reveal="up" class="text-lg text-rawgray leading-relaxed max-w-3xl" data-i18n="g.in.guide">A 52-page in-game Field Guide and 18 advancements.</p>
         </div>
@@ -791,6 +812,10 @@
                         <h3 class="text-2xl font-bold uppercase tracking-tight" data-i18n="g.s5.off.h">Off by default</h3>
                         <p class="text-rawgray leading-relaxed" data-i18n-html="g.s5.off1">.</p>
                         <p class="text-rawgray leading-relaxed" data-i18n-html="g.s5.off2">.</p>
+                        <p class="text-rawgray leading-relaxed" data-i18n-html="g.s5.off3">.</p>
+                        <p class="text-rawgray leading-relaxed" data-i18n-html="g.s5.off4">.</p>
+                        <p class="text-rawgray leading-relaxed" data-i18n-html="g.s5.off5">.</p>
+                        <p class="text-rawgray leading-relaxed" data-i18n-html="g.s5.off6">.</p>
                     </div>
                 </div>
 
@@ -827,7 +852,7 @@
                         <dl class="cmd-group m-0">
                             <div class="cmd">
                                 <dt><button type="button" class="cmd-copy" data-copy="/geology find"><span>/geology find</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
-                                <dd><code class="font-mono text-xs text-rawgray break-words">&lt;rift|<wbr>collision|<wbr>subduction|<wbr>transform|<wbr>hotspot|<wbr>everest|<wbr>k2|<wbr>matterhorn|<wbr>oil|<wbr>...&gt; [tp]</code></dd>
+                                <dd><code class="font-mono text-xs text-rawgray break-words">&lt;rift|<wbr>collision|<wbr>subduction|<wbr>transform|<wbr>hotspot|<wbr>everest|<wbr>k2|<wbr>matterhorn|<wbr>yellowstone|<wbr>hotcrust|<wbr>oil|<wbr>...&gt; [tp]</code></dd>
                             </div>
                             <div class="cmd">
                                 <dt><button type="button" class="cmd-copy" data-copy="/geology field"><span>/geology field</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
@@ -848,6 +873,18 @@
                             <div class="cmd">
                                 <dt><button type="button" class="cmd-copy" data-copy="/geology fissure"><span>/geology fissure</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
                                 <dd><code class="font-mono text-xs text-rawgray break-words">start|here</code></dd>
+                            </div>
+                            <div class="cmd">
+                                <dt><button type="button" class="cmd-copy" data-copy="/geology yellowstone"><span>/geology yellowstone</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
+                                <dd><code class="font-mono text-xs text-rawgray break-words">status|<wbr>erupt|<wbr>unrest &lt;minutes&gt;|<wbr>unrest stop</code></dd>
+                            </div>
+                            <div class="cmd">
+                                <dt><button type="button" class="cmd-copy" data-copy="/geology plinian"><span>/geology plinian</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
+                                <dd><code class="font-mono text-xs text-rawgray break-words">[seconds]|<wbr>here [seconds]</code></dd>
+                            </div>
+                            <div class="cmd">
+                                <dt><button type="button" class="cmd-copy" data-copy="/geology winter"><span>/geology winter</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
+                                <dd><code class="font-mono text-xs text-rawgray break-words">start [years]|<wbr>skip &lt;days&gt;|<wbr>stop</code></dd>
                             </div>
                             <div class="cmd cmd-solo">
                                 <dt><button type="button" class="cmd-copy" data-copy="/geology storms spawn"><span>/geology storms spawn</span><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg><span class="cmd-state" aria-live="polite"><span class="s-copy" data-i18n="g.copy">Copy</span><span class="s-copied" data-i18n="g.copied">Copied</span></span></button></dt>
@@ -887,6 +924,14 @@
                 <details class="faq">
                     <summary><span data-i18n="g.q5">.</span><span class="faq-ic" aria-hidden="true"></span></summary>
                     <p class="faq-a text-rawgray leading-relaxed" data-i18n-html="g.a5">.</p>
+                </details>
+                <details class="faq">
+                    <summary><span data-i18n="g.q6">.</span><span class="faq-ic" aria-hidden="true"></span></summary>
+                    <p class="faq-a text-rawgray leading-relaxed" data-i18n-html="g.a6">.</p>
+                </details>
+                <details class="faq">
+                    <summary><span data-i18n="g.q7">.</span><span class="faq-ic" aria-hidden="true"></span></summary>
+                    <p class="faq-a text-rawgray leading-relaxed" data-i18n-html="g.a7">.</p>
                 </details>
             </div>
         </div>
@@ -941,8 +986,8 @@
                 'nav.contact': 'Contact',
                 'g.back': 'Jelada Studios / Projects',
                 'g.hero.claim': 'The most <span class="hero-underline">realistic</span> geology mod for <span lang="en">Minecraft</span>',
-                'g.hero.sub': 'Plates drift and build the world: real mountains, earthquakes from faults, volcanoes, rivers and regional rain.',
-                'g.hero.small': 'NeoForge 1.21.1 coming soon',
+                'g.hero.sub': "Plates drift and build the world: real mountains, rivers that cut their valleys, earthquakes from faults, volcanoes that erupt in their own style, and Yellowstone.",
+                'g.hero.small': "Beta for Forge 1.20.1 · NeoForge 1.21.1 follows",
                 'g.cta.download': 'Download',
                 'g.cta.wiki': 'Wiki',
                 'g.cta.source': 'Source',
@@ -955,15 +1000,15 @@
                 'g.map.collide': 'Colliding',
                 'g.map.alt': 'Three tectonic plates: one pair pulls apart, one pair slides past each other, one pair collides.',
                 'g.w.title': 'A World<br>Of Its Own',
-                'g.w1.h': 'A tall world',
-                'g.w1.p': 'The new default world type, “FT’s Geology (Tall)”, is 960 blocks tall (y -64 to 896) and wider to match: 10 m to a block both ways. A normal-height version, “FT’s Geology”, is under World Type.',
-                'g.w2.h': 'Real mountains',
-                'g.w2.p': 'Mountain belts are built from real elevation data (SRTM) of the Alps, the Caucasus, the Himalaya, the Karakoram and the Appalachians. The tall world has one Everest, one K2 and one Matterhorn. Forest, treeline, alpine meadow, scree and snow follow the climate.',
+                'g.w1.h': "The relief world",
+                'g.w1.p': "The default world type is now “FT’s Geology (Relief)”: 960 blocks tall (y -64 to 896), 10 m to a block both ways, with the sea at y 63. A collision belt runs about 9,000 blocks wide. “FT’s Geology” and “FT’s Geology (Tall)” are still under World Type.",
+                'g.w2.h': "Real mountains",
+                'g.w2.p': "Mountain belts are pieced together from real range data. Everest, K2 and the Matterhorn are real terrain from 30 m data, one of each. Mountain forest, subalpine forest, treeline, alpine meadow, scree, snowfields and glaciers follow each range’s own climate.",
                 'g.w3.h': 'Rock and ore',
-                'g.w3.p': 'Twelve rocks, laid out by plate setting: travertine, rhyolite, gabbro, peridotite, serpentinite, schist, gneiss, slate, marble, quartzite, shale and chert. Ore deposits sit where the geology puts them, and there are oil and gas fields.',
+                'g.w3.p': "Twelve rocks, laid out by plate setting: travertine, rhyolite, gabbro, peridotite, serpentinite, schist, gneiss, slate, marble, quartzite, shale and chert. Ore bodies sit where the geology puts them: pan a stream for gold to find the reef upstream, or tap the ground with the hammer to read the ore below.",
                 'g.w4.h': 'Rivers',
-                'g.w4.p': 'The rivers are the mod’s own. They are traced from the land, start as small streams, widen as they join, and every river reaches a lake or the sea. On limestone a river can sink into a swallow hole and flow on through a cave.',
-                'g.w.note': '<span class="text-purewhite font-bold">The new terrain needs a new world.</span> A world made with an older version keeps its own terrain, in new chunks too. Earthquakes, volcanoes, weather, gases and instruments work in it.',
+                'g.w4.p': "The rivers are the mod’s own. They cut their valleys, wide and U-shaped where slow, narrow and V-shaped where rocky, and a tributary joins at an angle. Lakes have shelving shores and spill over their lowest sill. Dry basins end in playas and salt crust.",
+                'g.w.note': "<span class=\"text-purewhite font-bold\">The new terrain needs a new world.</span> A world made with 0.11 keeps its own terrain, in new chunks too. Earthquakes, volcanoes, weather, heating and instruments work in it.",
                 'g.s2.title': 'Four Kinds,<br>Four Worlds',
                 'g.s2.body': 'The Himalaya has the thickest crust on Earth and not one volcano. Tibet is covered in hot springs anyway. The model knows the difference.',
                 'g.b1.name': 'Spreading rift',
@@ -982,13 +1027,13 @@
                 'g.s3.title': 'Faults<br>That Break',
                 'g.s3.p1': 'Earthquakes come from the faults. Each stretch of fault builds up strain and breaks in its own time. The rupture follows the real curve of the fault; its length comes from the standard surface-rupture scaling law and its magnitude from the Gutenberg-Richter distribution.',
                 'g.s3.p2': 'You get P and S waves, aftershocks, liquefaction on wet sand, landslides and rockfall, felt as far as real quakes are. A quake can wake a sleeping volcano, open hot springs and change a geyser’s rhythm.',
-                'g.s3.p3': 'Damage depends on what a build is made of and what it stands on. Foundations, base isolation and bracing help. The config option <code class="font-mono text-purewhite">quakesBreakBuilds</code> controls it and is on by default.',
+                'g.s3.p3': "Damage depends on what a build is made of and what it stands on. Foundations, bracing and the new Seismic Isolator help: a building on isolators rides out the shaking and a fault slip in one piece. The config option <code class=\"font-mono text-purewhite\">quakesBreakBuilds</code> controls damage and is on by default.",
                 'g.s3.cap': 'Small quakes are common. The M9 is worth travelling for.',
                 'g.chart.y': 'How often',
                 'g.s4.title': 'Mountains<br>With Reasons',
                 'g.s4.body': 'In the real world you do not get to choose the shape of a volcano. Thick, sticky magma above a subduction zone piles into a steep layered cone. Runny magma from a hotspot spreads into a vast gentle shield, or blows its roof off and leaves a caldera. You can tell where you are standing by the mountain.',
-                'g.s4.v': 'There are four types (stratovolcano, shield, caldera and fissure), three sizes and three states: active, dormant and extinct. A volcano warns before it erupts, with quake swarms and swelling ground. Eruptions bring lava, volcanic bombs, pyroclastic flows, volcanic gas and ashfall that can bring down roofs. On rifts, fissure eruptions run hundreds of blocks long.',
-                'g.s4.hs': 'Geothermal basins have hot springs in four stages, mud pots, fumaroles and geysers that erupt on a cycle.',
+                'g.s4.v': "There are four types (stratovolcano, shield, caldera and fissure), three sizes and three states. Each erupts in its own style: lava fountains from shields and fissures, Strombolian bursts of glowing bombs, Vulcanian blasts with an ash column, bombs and pyroclastic flows. Before an eruption come quake swarms, swelling ground, ash puffs and steam blasts. Large cones can carry flank cones, a collapsed St Helens-style flank or a crater lake.",
+                'g.s4.hs': "Geothermal basins have hot springs in four stages, mud pots, fumaroles, travertine terraces and geysers in three sizes. A soak in a hot spring heals you, and raw food dropped in cooks.",
                 'g.s4.h2': 'The colours are alive',
                 'g.s4.p2': 'Each band around a hot spring is a community of microorganisms that can only survive inside its own temperature range. The ring you are standing on tells you how hot the water was when it got there. It is a thermometer you can see.',
                 'g.s4.p3': 'Above roughly 73 °C nothing survives, which is why the lip of the pool is bare silica sinter. Sulfur crusts the acidic fumaroles instead, so the ground also tells you the chemistry.',
@@ -1001,14 +1046,14 @@
                 'g.ww.title': 'Water<br>And Weather',
                 'g.ww.1': 'Soil gets wet in the rain and dries in the sun. The colour of the grass shows how wet the ground is.',
                 'g.ww.2': 'A well pump lowers the water table if you pump too much: springs dry up, clay plains sink and sinkholes open on limestone.',
-                'g.ww.3': 'Heavy rain on soaked ground floods rivers. Thin dams break. Sea water is salty.',
+                'g.ww.3': "Fields watered from the sea turn salt. Puddles only form where water cannot run off. River floods and rain ponds are off by default.",
                 'g.ww.4': 'Rain is regional. Storms drift on the wind instead of falling everywhere at once, with showers, fronts, long wet spells and rain shadows behind ranges.',
-                'g.ww.5': 'With Serene Seasons, rain and river levels follow the seasons.',
-                'g.gp.title': 'Gases<br>And Power',
+                'g.ww.5': "With Serene Seasons, rain, river levels and the snow line follow the seasons. After a great eruption, a volcanic winter turns rain to snow for years, with or without Serene Seasons.",
+                'g.gp.title': "Heat<br>And Power",
                 'g.gp.1': 'Nine gases: firedamp (methane) by coal seams, carbon dioxide in craters, hollows and limestone caves, natural gas and hydrogen sulfide over oil fields, plus hydrogen, carbon monoxide, sulfur dioxide and others.',
                 'g.gp.2': 'The kit: an electrolyser, tanks, pipes, a gas engine (FE), a gas heater (Tough As Nails) and gas-fired furnaces.',
-                'g.gp.3': 'A geothermal turbine makes FE from a well drilled into a hot spring or geyser.',
-                'g.gp.4': 'Create: a crankshaft on the gas engine gives mechanical power. Electrodynamics: 120 V.',
+                'g.gp.3': "A geothermal turbine draws power from a well drilled into a hot spring, or from a geyser: the bigger the geyser, the more power, up to three wells for one the size of Old Faithful.",
+                'g.gp.4': "Create: a crankshaft turns a shaft from the gas engine or the turbine. Electrodynamics: 120 V.",
                 'g.in.title': 'Instruments',
                 'g.in.lead': 'Players read the world with instruments, not commands.',
                 'g.i1': 'Geologist’s hammer',
@@ -1019,7 +1064,7 @@
                 'g.i6': 'Seismograph network',
                 'g.i7': 'Weather station (3-day forecast)',
                 'g.i8': 'Volcano observatory',
-                'g.in.guide': 'A 52-page in-game Field Guide and 18 advancements.',
+                'g.in.guide': "An in-game Field Guide explains every one of them, and advancements follow a geologist’s path.",
                 'g.alt.valley': 'A river valley between snowy peaks',
                 'g.alt.everest': 'Everest seen from a river far below',
                 'g.alt.rift': 'A rift valley at sunset',
@@ -1028,8 +1073,8 @@
                 'g.alt.spring': 'A hot spring with microbial mats',
                 'g.alt.flame': 'A standing gas flame at night',
                 'g.s5.tag': '// GET IT',
-                'g.s5.title': 'Version<br>0.11.0',
-                'g.s5.upd': 'Last updated for 0.11.0, October 2026.',
+                'g.s5.title': "Version<br>0.12 Beta",
+                'g.s5.upd': "Last updated for 0.12.0-beta.1, November 2026.",
                 'g.rel.latest': 'Latest release',
                 'g.rel.beta': 'Beta',
                 'g.rel.date': 'Released',
@@ -1044,33 +1089,46 @@
                 'g.rel.v3': 'To see where it was built, run <code>gh attestation verify fts-geology-&lt;version&gt;.jar --repo Jelada-Studios/fts-geology</code> with the <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>.',
                 'g.rel.changes': 'All versions and what changed',
                 'g.rel.issues': 'Report a bug',
-                'g.s5.req': 'FT’s Geology 0.11.0 for Minecraft 1.20.1, Forge 47 or newer, Java 17. No required mods. A NeoForge 1.21.1 version is coming soon.',
+                'g.s5.req': "FT’s Geology 0.12.0-beta.1 for Minecraft 1.20.1, Forge 47 or newer, Java 17. No required mods. NeoForge 1.21.1 follows about a week after the Forge release; until then 0.11.3 is the NeoForge version.",
                 'g.s5.lic': 'License: GNU GPL-3.0 from 0.11. Versions up to 0.10 were MIT.',
                 'g.tag.nodeps': 'No required mods',
                 'g.s5.compat': 'Compatibility',
-                'g.s5.c1': 'Terralith: the mod’s world stays the default and Terralith’s biomes grow on its terrain.',
-                'g.s5.c2': 'Tectonic, TerraBlender, Biomes O’ Plenty and BYG: the vanilla world stays the default. Pick FT’s Geology under World Type.',
-                'g.s5.c3': 'It also works with TerraFirmaCraft, Distant Horizons (far terrain drawn from the plate model), Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids and Oculus.',
+                'g.s5.c1': "Terralith and TerraBlender mods such as Biomes O’ Plenty: their biomes grow on the relief world, except on the Yellowstone plateau.",
+                'g.s5.c2': "With Tectonic or TerraFirmaCraft installed, the vanilla world stays the default. Pick FT’s Geology under World Type.",
+                'g.s5.c3': "It also works with Distant Horizons (far terrain drawn from the mod’s own map and redrawn after eruptions and quakes), Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids, C2ME, Chunky and Oculus with iterationT or Complementary.",
                 'g.s5.addon': 'Addon: “FT’s Geology: Feel the Nature”, a separate mod. Among other things it plays recorded rain and wind.',
                 'g.s5.off.h': 'Off by default',
                 'g.s5.off1': '<code class="font-mono text-purewhite">soilWaterChangesGround</code>: droughts change the ground (grass dies back, soil soaks up poured water).',
                 'g.s5.off2': '<code class="font-mono text-purewhite">emergentEnabled</code>: player-built geysers (water over rock over lava becomes a live geyser that can blow up a base).',
                 'g.s5.bugs': 'Found a bug? <a href="https://github.com/Jelada-Studios/fts-geology/issues" target="_blank" rel="noopener noreferrer" class="text-purewhite underline decoration-tensionred decoration-2 underline-offset-4 hover:text-tensionred transition-colors">Open an issue on GitHub</a> with the mod version, your other mods and <code class="font-mono text-purewhite">logs/latest.log</code>. For terrain, add the seed and coordinates.',
-                'g.cmd.ops': 'Commands are for operators only. Players read the world with instruments. The full list is on the wiki’s <a href="https://github.com/Jelada-Studios/fts-geology/wiki" target="_blank" rel="noopener noreferrer" class="text-purewhite underline decoration-tensionred decoration-2 underline-offset-4 hover:text-tensionred transition-colors">Commands and Config</a> page.',
+                'g.a7': "The eruption clouds and the larger world ask more of a computer, and that differs from one machine and modpack to the next. The Eruptions page under Mods, FT’s Geology, Config has Performance, Balanced and Quality presets. Tell us how it runs on yours.",
+                'g.q7': "Why is it a beta?",
+                'g.a6': "An ordinary volcano erupts every so often, and its bombs and flows burn and break what is close. Yellowstone’s eruption and the Plinian eruptions of large stratovolcanoes are off by default; a server owner can turn them on in <code class=\"font-mono text-purewhite\">fts_geology.toml</code>.",
+                'g.q6': "Will a volcano wreck my base?",
+                'g.s5.off6': "<code class=\"font-mono text-purewhite\">serverReports</code>: a performance log written in the world folder. Nothing leaves the server.",
+                'g.s5.off5': "<code class=\"font-mono text-purewhite\">riverFloods</code> and <code class=\"font-mono text-purewhite\">rainPondsInHollows</code>: flooding rivers and ponds that fill hollows after rain.",
+                'g.s5.off4': "<code class=\"font-mono text-purewhite\">stratoPlinianChance</code>: large stratovolcanoes can wake into a Plinian eruption that blows the summit off. Set a chance such as 0.03.",
+                'g.s5.off3': "<code class=\"font-mono text-purewhite\">yellowstoneEruptions</code>: Yellowstone erupts on its own, once, between game days 60 and 200. The eruption can still be played with a command.",
+                'g.i10': "Field notebook",
+                'g.i9': "Gold pan",
+                'g.gp.6': "Build like Pompeii: pozzolana and lime make Roman concrete that cures under water and stands up to quakes, plus tuff bricks, polished tuff and light pumice blocks. Crops grow three times as fast on volcanic soil.",
+                'g.gp.5': "Geothermal heating: a heat exchanger on a spring, geyser or steam vent sends heat down copper pipes to radiators. Radiators melt snow, keep a greenhouse in season with Serene Seasons and warm a room with Tough As Nails.",
+                'g.s4.ys': "<span class=\"text-purewhite font-bold\">Yellowstone.</span> Every new relief world has one caldera, 2,400 by 1,600 blocks, with the Upper, Midway, Lower and Norris geyser basins, Old Faithful, Grand Prismatic, the terraces of Mammoth and a canyon below two waterfalls. Its eruption is a 30-minute scene: a ring of vents, a column about 4,000 blocks high, bombs, pyroclastic flows, the floor collapsing, then an ash veil and a volcanic winter of three years. It is off by default; a server owner can turn it on.",
+                'g.cmd.ops': "Commands are for operators only, and their output goes only to the one who typed them. Players read the world with instruments. The full list is on the wiki’s <a href=\"https://github.com/Jelada-Studios/fts-geology/wiki\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-purewhite underline decoration-tensionred decoration-2 underline-offset-4 hover:text-tensionred transition-colors\">Commands and Config</a> page.",
                 'g.cmd.read': 'Read the world',
                 'g.cmd.find': 'Find things',
                 'g.cmd.make': 'Make it happen',
                 'g.faq.title': 'Questions',
                 'g.q1': 'Do I need a new world?',
-                'g.a1': 'Yes, for the terrain. A world made with an older version keeps its own terrain, in new chunks too. Earthquakes, volcanoes, weather, gases and instruments work in it.',
-                'g.q2': 'Does it work with Terralith? With Biomes O’ Plenty or Tectonic?',
-                'g.a2': 'Yes. With Terralith, the mod’s world stays the default and Terralith’s biomes grow on its terrain. With Biomes O’ Plenty or Tectonic (and TerraBlender or BYG), the vanilla world stays the default. Pick FT’s Geology under World Type.',
+                'g.a1': "Yes, for the terrain: the relief world, Yellowstone and the new rivers and lakes. A world made with 0.11 keeps its own terrain, in new chunks too. Earthquakes, volcanoes, weather, heating and instruments work in it.",
+                'g.q2': "Does it work with Terralith? With Biomes O’ Plenty, Tectonic or TerraFirmaCraft?",
+                'g.a2': "Yes. With Terralith or Biomes O’ Plenty, the relief world stays the default and their biomes grow on its terrain. With Tectonic or TerraFirmaCraft, the vanilla world stays the default; pick FT’s Geology under World Type.",
                 'g.q3': 'Does it need any other mod?',
-                'g.a3': 'No. It has no required mods. It also works with TerraFirmaCraft, Distant Horizons, Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids and Oculus.',
+                'g.a3': "No. It has no required mods. It also works with Distant Horizons, Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids, C2ME, Chunky and Oculus.",
                 'g.q4': 'Is there a NeoForge version?',
-                'g.a4': 'A NeoForge 1.21.1 version is coming soon.',
+                'g.a4': "The 0.12 beta is for Forge 1.20.1. The NeoForge 1.21.1 version follows about a week after the Forge release; until then, 0.11.3 is on NeoForge.",
                 'g.q5': 'Do earthquakes break my builds?',
-                'g.a5': 'Yes. Damage depends on a build’s material and foundation, and foundations, base isolation and bracing help. The config option <code class="font-mono text-purewhite">quakesBreakBuilds</code> turns it off.',
+                'g.a5': "They can. Damage depends on a build’s material and foundation. A Seismic Isolator under a building carries it through shaking and fault slips in one piece. The config option <code class=\"font-mono text-purewhite\">quakesBreakBuilds</code> turns damage off.",
                 'contact.tag': '// CONNECT',
                 'footer.copy': 'All rights reserved.',
                 'foot.versions': 'Versions',
@@ -1086,8 +1144,8 @@
                 'nav.contact': 'İletişim',
                 'g.back': 'Jelada Studios / Projeler',
                 'g.hero.claim': '<span lang="en">Minecraft</span>’ın <span class="hero-underline">en gerçekçi</span> jeoloji modu',
-                'g.hero.sub': 'Plakalar sürüklenir ve dünyayı kurar: gerçek dağlar, faylardan gelen depremler, volkanlar, nehirler ve bölgesel yağmur.',
-                'g.hero.small': 'NeoForge 1.21.1 yakında',
+                'g.hero.sub': "Levhalar kayar ve dünyayı kurar: gerçek dağlar, vadisini kendisi oyan nehirler, faylardan gelen depremler, kendi tarzında patlayan volkanlar ve Yellowstone.",
+                'g.hero.small': "Forge 1.20.1 için beta · NeoForge 1.21.1 ardından",
                 'g.cta.download': 'İndir',
                 'g.cta.wiki': 'Wiki',
                 'g.cta.source': 'Kaynak kod',
@@ -1100,15 +1158,15 @@
                 'g.map.collide': 'Çarpışıyor',
                 'g.map.alt': 'Üç tektonik plaka: bir çift birbirinden uzaklaşıyor, bir çift yan yana kayıyor, bir çift çarpışıyor.',
                 'g.w.title': 'Kendine Ait<br>Bir Dünya',
-                'g.w1.h': 'Uzun bir dünya',
-                'g.w1.p': 'Yeni varsayılan dünya türü “FT’s Geology (Tall)” 960 blok yüksekliğinde (y -64 ile 896 arası) ve buna uygun biçimde yatayda da geniş: her iki yönde bir blok 10 m. Normal yükseklikteki “FT’s Geology” sürümü “Dünya Türü” altında.',
-                'g.w2.h': 'Gerçek dağlar',
-                'g.w2.p': 'Dağ kuşakları Alpler’in, Kafkaslar’ın, Himalayalar’ın, Karakurum’un ve Appalaşlar’ın gerçek yükseklik verisinden (SRTM) kurulur. Uzun dünyada bir Everest, bir K2 ve bir Matterhorn var. Orman, ağaç sınırı, alpin çayır, molozluk ve kar iklimi izler.',
+                'g.w1.h': "Kabartma dünyası",
+                'g.w1.p': "Varsayılan dünya türü artık “FT’s Geology (Relief)”: 960 blok yüksekliğinde (y -64 ile 896 arası), her iki yönde bir blok 10 m, deniz y 63’te. Bir çarpışma kuşağı yaklaşık 9.000 blok genişliğinde. “FT’s Geology” ve “FT’s Geology (Tall)” hâlâ “Dünya Türü” altında.",
+                'g.w2.h': "Gerçek dağlar",
+                'g.w2.p': "Dağ kuşakları gerçek sıradağ verisinden parça parça kurulur. Everest, K2 ve Matterhorn 30 m çözünürlüklü veriden gerçek arazi, her birinden bir tane. Dağ ormanı, subalpin orman, ağaç sınırı, alpin çayır, molozluk, kar alanları ve buzullar her sıradağın kendi iklimini izler.",
                 'g.w3.h': 'Kaya ve cevher',
-                'g.w3.p': 'Plaka ortamına göre dağılan on iki kaya: traverten, riyolit, gabro, peridotit, serpantinit, şist, gnays, arduvaz, mermer, kuvarsit, şeyl ve çört. Cevher yatakları jeolojinin koyduğu yerde durur; petrol ve gaz sahaları da var.',
+                'g.w3.p': "Levha ortamına göre dağılan on iki kaya: traverten, riyolit, gabro, peridotit, serpantinit, şist, gnays, arduvaz, mermer, kuvarsit, şeyl ve çört. Cevher kütleleri jeolojinin koyduğu yerde durur: dereyi tavayla eleyip yukarıdaki altınlı damarı bulun ya da çekiçle zemine vurup altındaki cevheri okuyun.",
                 'g.w4.h': 'Nehirler',
-                'g.w4.p': 'Nehirler modun kendi nehirleri. Araziden izlenir, küçük bir dere olarak doğar, kollarıyla birleştikçe genişler ve hepsi bir göle ya da denize ulaşır. Kireçtaşında bir nehir düdene dalıp mağarada akmaya devam edebilir.',
-                'g.w.note': '<span class="text-purewhite font-bold">Modun arazisi yeni bir dünya ister.</span> Eski bir sürümle oluşturulmuş dünya kendi arazisini korur, yeni parçalarda (chunk) da. Depremler, volkanlar, hava, gazlar ve aletler o dünyada da çalışır.',
+                'g.w4.p': "Nehirler modun kendi nehirleri. Vadilerini kendileri oyar: yavaş akan yerde geniş ve U biçimli, kayalık yerde dar ve V biçimli; kol nehir ana nehre eğik girer. Göllerin kıyısı yavaş derinleşir ve en alçak eşiklerinden taşar. Kurak havzalar playa ve tuz kabuğuyla biter.",
+                'g.w.note': "<span class=\"text-purewhite font-bold\">Yeni arazi yeni bir dünya ister.</span> 0.11 ile oluşturulmuş dünya kendi arazisini korur, yeni parçalarda (chunk) da. Depremler, volkanlar, hava, ısıtma ve aletler o dünyada da çalışır.",
                 'g.s2.title': 'Dört Tip,<br>Dört Ayrı Dünya',
                 'g.s2.body': 'Himalayalar Dünya’nın en kalın kabuğuna sahip ve tek bir volkanı yok. Tibet yine de kaplıcalarla kaplı. Model bu farkı biliyor.',
                 'g.b1.name': 'Açılan rift',
@@ -1127,13 +1185,13 @@
                 'g.s3.title': 'Kırılan<br>Faylar',
                 'g.s3.p1': 'Depremler faylardan gelir. Her fay parçası gerilim biriktirir ve kendi zamanında kırılır. Kırılma fayın gerçek eğrisini izler; uzunluğunu standart yüzey kırığı ölçekleme bağıntısı, büyüklüğünü Gutenberg-Richter dağılımı belirler.',
                 'g.s3.p2': 'P ve S dalgaları, artçılar, ıslak kumlu zeminde sıvılaşma, heyelan ve kaya düşmesi olur; gerçek depremler kadar uzaktan hissedilir. Bir deprem uykudaki bir volkanı uyandırabilir, kaplıca açabilir ve bir gayzerin ritmini değiştirebilir.',
-                'g.s3.p3': 'Hasar, yapının neyden yapıldığına ve neyin üzerinde durduğuna bağlıdır. Temel, taban izolasyonu ve çapraz destekler işe yarar. Bunu <code class="font-mono text-purewhite">quakesBreakBuilds</code> yapılandırma seçeneği belirler ve varsayılan olarak açıktır.',
+                'g.s3.p3': "Hasar, yapının neyden yapıldığına ve neyin üzerinde durduğuna bağlıdır. Temel, çapraz destekler ve yeni Sismik İzolatör işe yarar: izolatörlerin üstündeki bina sarsıntıyı ve fay kaymasını tek parça atlatır. Hasarı <code class=\"font-mono text-purewhite\">quakesBreakBuilds</code> yapılandırma seçeneği belirler ve varsayılan olarak açıktır.",
                 'g.s3.cap': 'Küçük depremler sık görülür. M9 için yola çıkmaya değer.',
                 'g.chart.y': 'Ne sıklıkla',
                 'g.s4.title': 'Her Dağın<br>Bir Sebebi Var',
                 'g.s4.body': 'Gerçek dünyada bir volkanın şeklini siz seçmezsiniz. Dalma-batma bölgesinin üstündeki kıvamlı, yapışkan magma dik ve katmanlı bir koni yığar. Sıcak noktadan yükselen akışkan magma ise yayvan bir kalkana yayılır, ya da tavanını uçurup geriye bir kaldera bırakır. Nerede durduğunuzu dağın şeklinden anlarsınız.',
-                'g.s4.v': 'Dört tür (stratovolkan, kalkan, kaldera ve fissür), üç boyut ve üç durum var: aktif, uykuda ve sönmüş. Volkan patlamadan önce deprem sürüleri ve kabaran zeminle uyarır. Patlamalar lav, volkan bombaları, piroklastik akıntılar, volkanik gaz ve çatıları çökertebilen kül yağmuru getirir. Riftlerde fissür püskürmeleri yüzlerce blok boyunca uzanır.',
-                'g.s4.hs': 'Jeotermal havzalarda dört aşamalı kaplıcalar, çamur havuzları, fumaroller ve belli bir döngüyle püsküren gayzerler bulunur.',
+                'g.s4.v': "Dört tür (stratovolkan, kalkan, kaldera ve fissür), üç boyut ve üç durum var. Her biri kendi tarzında patlar: kalkan ve fissürlerden lav fıskiyeleri, kızgın bombalı Strombol tipi püskürmeler, kül sütunu, bombalar ve piroklastik akıntılarla Vulkan tipi patlamalar. Patlamadan önce deprem sürüleri, kabaran zemin, kül pufları ve buhar patlamaları gelir. Büyük konilerde yan koniler, St Helens gibi çökmüş bir yamaç ya da krater gölü olabilir.",
+                'g.s4.hs': "Jeotermal havzalarda dört aşamalı kaplıcalar, çamur havuzları, fumaroller, traverten taraçaları ve üç boyda gayzer bulunur. Kaplıcada ıslanmak iyileştirir, havuza atılan çiğ yemek pişer.",
                 'g.s4.h2': 'Bu renkler yaşıyor',
                 'g.s4.p2': 'Bir kaplıcanın çevresindeki her renk kuşağı, yalnızca kendi sıcaklık aralığında yaşayabilen bir mikroorganizma topluluğu. Üzerinde durduğunuz halka, suyun oraya varırken ne kadar sıcak olduğunu söylüyor: gözle görülebilen bir termometre.',
                 'g.s4.p3': 'Yaklaşık 73 °C’nin üstünde hiçbir şey yaşayamıyor; havuzun kenarının çıplak silis sinteri olmasının sebebi bu. Asidik fumarollerin çevresinde ise kükürt birikiyor, yani zemin size kimyayı da söylüyor.',
@@ -1146,14 +1204,14 @@
                 'g.ww.title': 'Su ve<br>Hava',
                 'g.ww.1': 'Toprak yağmurla ıslanır, güneşle kurur. Çimin rengi zeminin ne kadar ıslak olduğunu gösterir.',
                 'g.ww.2': 'Kuyu pompasıyla çok su çekerseniz yeraltı su seviyesi düşer: pınarlar kurur, kil ovaları çöker, kireçtaşında obruklar açılır.',
-                'g.ww.3': 'Sırılsıklam zemine yağan sağanak nehirleri taşırır. İnce barajlar yıkılır. Deniz suyu tuzludur.',
+                'g.ww.3': "Denizden sulanan tarla tuzlanır. Su birikintileri yalnız suyun akamadığı yerde oluşur. Nehir taşkınları ve yağmur gölleri varsayılan olarak kapalı.",
                 'g.ww.4': 'Yağmur bölgeseldir. Fırtınalar her yere birden yağmak yerine rüzgârla sürüklenir; sağanaklar, cepheler, uzun yağışlı dönemler ve sıradağların arkasında yağmur gölgeleri olur.',
-                'g.ww.5': 'Serene Seasons ile yağmur ve nehir seviyeleri mevsimleri izler.',
-                'g.gp.title': 'Gazlar<br>ve Enerji',
+                'g.ww.5': "Serene Seasons ile yağmur, nehir seviyeleri ve kar çizgisi mevsimleri izler. Büyük bir patlamadan sonra volkanik kış yıllarca yağmuru kara çevirir; Serene Seasons ile de, onsuz da.",
+                'g.gp.title': "Isı<br>ve Enerji",
                 'g.gp.1': 'Dokuz gaz: kömür damarlarının yanında grizu (metan), kraterlerde, çukurlarda ve kireçtaşı mağaralarında karbondioksit, petrol sahalarının üstünde doğal gaz ve hidrojen sülfür; ayrıca hidrojen, karbonmonoksit, kükürt dioksit ve diğerleri.',
                 'g.gp.2': 'Donanım: elektrolizör, tanklar, borular, gaz motoru (FE), gaz ısıtıcı (Tough As Nails) ve gazla çalışan fırınlar.',
-                'g.gp.3': 'Jeotermal türbin, bir kaplıcaya ya da gayzere açılan kuyudan FE üretir.',
-                'g.gp.4': 'Create: gaz motorundaki krank mili mekanik güç verir. Electrodynamics: 120 V.',
+                'g.gp.3': "Jeotermal türbin kaplıcaya açılan kuyudan ya da gayzerden güç alır: gayzer büyüdükçe güç artar, Old Faithful boyundaki bir gayzer üç kuyu eder.",
+                'g.gp.4': "Create: krank mili gaz motorundan ya da türbinden şaft döndürür. Electrodynamics: 120 V.",
                 'g.in.title': 'Aletler',
                 'g.in.lead': 'Oyuncular dünyayı komutlarla değil aletlerle okur.',
                 'g.i1': 'Jeolog çekici',
@@ -1164,7 +1222,7 @@
                 'g.i6': 'Sismograf ağı',
                 'g.i7': 'Hava istasyonu (3 günlük tahmin)',
                 'g.i8': 'Volkan gözlemevi',
-                'g.in.guide': '52 sayfalık oyun içi Saha Rehberi ve 18 ilerleme.',
+                'g.in.guide': "Oyun içi Saha Rehberi hepsini anlatır; ilerlemeler bir jeoloğun yolunu izler.",
                 'g.alt.valley': 'Karlı zirveler arasında bir nehir vadisi',
                 'g.alt.everest': 'Çok aşağıdaki bir nehirden görünen Everest',
                 'g.alt.rift': 'Gün batımında bir rift vadisi',
@@ -1173,8 +1231,8 @@
                 'g.alt.spring': 'Mikrobiyal matlı bir kaplıca',
                 'g.alt.flame': 'Geceleyin yanan sabit bir gaz alevi',
                 'g.s5.tag': '// İNDİR',
-                'g.s5.title': 'Sürüm<br>0.11.0',
-                'g.s5.upd': '0.11.0 için güncellendi, Ekim 2026.',
+                'g.s5.title': "Sürüm<br>0.12 Beta",
+                'g.s5.upd': "0.12.0-beta.1 için güncellendi, Kasım 2026.",
                 'g.rel.latest': 'Son sürüm',
                 'g.rel.beta': 'Beta',
                 'g.rel.date': 'Yayın tarihi',
@@ -1189,33 +1247,46 @@
                 'g.rel.v3': 'Nerede derlendiğini görmek için <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a> ile <code>gh attestation verify fts-geology-&lt;sürüm&gt;.jar --repo Jelada-Studios/fts-geology</code> komutunu çalıştır.',
                 'g.rel.changes': 'Tüm sürümler ve değişenler',
                 'g.rel.issues': 'Hata bildir',
-                'g.s5.req': 'FT’s Geology 0.11.0: Minecraft 1.20.1, Forge 47 ya da üstü, Java 17. Zorunlu mod yok. NeoForge 1.21.1 sürümü yakında geliyor.',
+                'g.s5.req': "FT’s Geology 0.12.0-beta.1: Minecraft 1.20.1, Forge 47 ya da üstü, Java 17. Zorunlu mod yok. NeoForge 1.21.1 sürümü Forge yayınından yaklaşık bir hafta sonra gelir; o zamana kadar NeoForge sürümü 0.11.3.",
                 'g.s5.lic': 'Lisans: 0.11’den itibaren GNU GPL-3.0. 0.10’a kadar olan sürümler MIT idi.',
                 'g.tag.nodeps': 'Zorunlu mod yok',
                 'g.s5.compat': 'Uyumluluk',
-                'g.s5.c1': 'Terralith: modun dünyası varsayılan kalır, Terralith’in biyomları modun arazisinde büyür.',
-                'g.s5.c2': 'Tectonic, TerraBlender, Biomes O’ Plenty ve BYG: varsayılan dünya vanilla dünya olarak kalır. Dünya oluştururken “Dünya Türü”nden FT’s Geology’yi seçin.',
-                'g.s5.c3': 'TerraFirmaCraft, Distant Horizons (uzak arazi plaka modelinden çizilir), Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids ve Oculus ile de çalışır.',
+                'g.s5.c1': "Terralith ve Biomes O’ Plenty gibi TerraBlender modları: biyomları kabartma dünyasında büyür, Yellowstone platosu hariç.",
+                'g.s5.c2': "Tectonic ya da TerraFirmaCraft kuruluysa varsayılan dünya vanilla kalır. “Dünya Türü”nden FT’s Geology’yi seçin.",
+                'g.s5.c3': "Distant Horizons (uzak arazi modun kendi haritasından çizilir, patlama ve depremden sonra yeniden çizilir), Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids, C2ME, Chunky ve iterationT ya da Complementary ile Oculus’la da çalışır.",
                 'g.s5.addon': 'Eklenti: “FT’s Geology: Feel the Nature”, ayrı bir mod. Diğer şeylerin yanında kaydedilmiş yağmur ve rüzgâr sesi çalar.',
                 'g.s5.off.h': 'Varsayılan olarak kapalı',
                 'g.s5.off1': '<code class="font-mono text-purewhite">soilWaterChangesGround</code>: kuraklıklar zemini değiştirir (çimen kurur, toprak döktüğünüz suyu emer).',
                 'g.s5.off2': '<code class="font-mono text-purewhite">emergentEnabled</code>: oyuncunun kurduğu gayzerler (lavanın üstünde kaya, kayanın üstünde su varsa canlı bir gayzer olur ve bir üssü havaya uçurabilir).',
                 'g.s5.bugs': 'Hata mı buldunuz? <a href="https://github.com/Jelada-Studios/fts-geology/issues" target="_blank" rel="noopener noreferrer" class="text-purewhite underline decoration-tensionred decoration-2 underline-offset-4 hover:text-tensionred transition-colors">GitHub’da bir issue açın</a>: mod sürümünü, kurulu diğer modları ve <code class="font-mono text-purewhite">logs/latest.log</code> dosyasını ekleyin. Arazi sorunlarında seed ve koordinatları da ekleyin.',
-                'g.cmd.ops': 'Komutlar yalnızca operatörler içindir. Oyuncular dünyayı aletlerle okur. Tam liste wiki’deki <a href="https://github.com/Jelada-Studios/fts-geology/wiki" target="_blank" rel="noopener noreferrer" class="text-purewhite underline decoration-tensionred decoration-2 underline-offset-4 hover:text-tensionred transition-colors">Commands and Config</a> sayfasında.',
+                'g.a7': "Patlama bulutları ve daha büyük dünya bilgisayardan daha çok şey ister; bu da bilgisayardan bilgisayara, mod paketinden mod paketine değişir. Modlar, FT’s Geology, Yapılandır altındaki Patlamalar sayfasında Performans, Dengeli ve Kalite hazır ayarları var. Sizde nasıl çalıştığını bize yazın.",
+                'g.q7': "Neden beta?",
+                'g.a6': "Sıradan bir volkan ara ara patlar; bombaları ve akıntıları yakındakini yakar ve kırar. Yellowstone’un patlaması ve büyük stratovolkanların Plinius patlamaları varsayılan olarak kapalı; sunucu sahibi <code class=\"font-mono text-purewhite\">fts_geology.toml</code> dosyasında açabilir.",
+                'g.q6': "Bir volkan üssümü yıkar mı?",
+                'g.s5.off6': "<code class=\"font-mono text-purewhite\">serverReports</code>: dünya klasörüne yazılan bir performans günlüğü. Hiçbir veri sunucudan dışarı çıkmaz.",
+                'g.s5.off5': "<code class=\"font-mono text-purewhite\">riverFloods</code> ve <code class=\"font-mono text-purewhite\">rainPondsInHollows</code>: taşan nehirler ve yağmurdan sonra çukurları dolduran göller.",
+                'g.s5.off4': "<code class=\"font-mono text-purewhite\">stratoPlinianChance</code>: büyük stratovolkanlar zirveyi uçuran bir Plinius patlamasıyla uyanabilir. 0.03 gibi bir olasılık verin.",
+                'g.s5.off3': "<code class=\"font-mono text-purewhite\">yellowstoneEruptions</code>: Yellowstone kendiliğinden, bir kez, 60. ile 200. oyun günleri arasında patlar. Patlama komutla yine oynatılabilir.",
+                'g.i10': "Saha defteri",
+                'g.i9': "Altın tavası",
+                'g.gp.6': "Pompeii gibi yapın: puzolan ve kireçten suyun altında da sertleşen, depreme dayanıklı Roma betonu; tüf tuğla, cilalı tüf ve hafif pomza blokları. Volkanik toprakta ekinler üç kat hızlı büyür.",
+                'g.gp.5': "Jeotermal ısıtma: kaplıcaya, gayzere ya da buhar bacasına kurulan ısı değiştirici, ısıyı bakır borularla kaloriferlere gönderir. Kaloriferler karı eritir, Serene Seasons ile serayı mevsiminde tutar, Tough As Nails ile odayı ısıtır.",
+                'g.s4.ys': "<span class=\"text-purewhite font-bold\">Yellowstone.</span> Her yeni kabartma dünyasında bir kaldera var: 2.400 × 1.600 blok; Upper, Midway, Lower ve Norris gayzer havzaları, Old Faithful, Grand Prismatic, Mammoth’un terasları ve iki şelalenin altındaki kanyon. Patlaması 30 dakikalık bir sahne: halka biçiminde açılan ağızlar, yaklaşık 4.000 blok yüksek sütun, bombalar, piroklastik akıntılar, çöken taban, ardından kül perdesi ve üç yıl süren volkanik kış. Varsayılan olarak kapalı; sunucu sahibi açabilir.",
+                'g.cmd.ops': "Komutlar yalnızca operatörler içindir ve çıktıları yalnız yazana gider. Oyuncular dünyayı aletlerle okur. Tam liste wiki’deki <a href=\"https://github.com/Jelada-Studios/fts-geology/wiki\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-purewhite underline decoration-tensionred decoration-2 underline-offset-4 hover:text-tensionred transition-colors\">Commands and Config</a> sayfasında.",
                 'g.cmd.read': 'Dünyayı oku',
                 'g.cmd.find': 'Bul',
                 'g.cmd.make': 'Harekete geçir',
                 'g.faq.title': 'Sık sorulanlar',
                 'g.q1': 'Yeni bir dünya gerekir mi?',
-                'g.a1': 'Arazi için evet. Eski bir sürümle oluşturulmuş dünya kendi arazisini korur, yeni parçalarda da. Depremler, volkanlar, hava, gazlar ve aletler o dünyada da çalışır.',
-                'g.q2': 'Terralith ile çalışır mı? Biomes O’ Plenty ya da Tectonic ile?',
-                'g.a2': 'Evet. Terralith ile modun dünyası varsayılan kalır ve Terralith’in biyomları modun arazisinde büyür. Biomes O’ Plenty ya da Tectonic (ve TerraBlender ya da BYG) kuruluysa varsayılan dünya vanilla kalır; “Dünya Türü”nden FT’s Geology’yi seçersiniz.',
+                'g.a1': "Arazi için evet: kabartma dünyası, Yellowstone ve yeni nehirler ile göller. 0.11 ile oluşturulmuş dünya kendi arazisini korur, yeni parçalarda da. Depremler, volkanlar, hava, ısıtma ve aletler o dünyada da çalışır.",
+                'g.q2': "Terralith ile çalışır mı? Biomes O’ Plenty, Tectonic ya da TerraFirmaCraft ile?",
+                'g.a2': "Evet. Terralith ya da Biomes O’ Plenty ile kabartma dünyası varsayılan kalır ve onların biyomları modun arazisinde büyür. Tectonic ya da TerraFirmaCraft kuruluysa varsayılan dünya vanilla kalır; “Dünya Türü”nden FT’s Geology’yi seçersiniz.",
                 'g.q3': 'Başka bir mod gerekir mi?',
-                'g.a3': 'Hayır. Zorunlu mod yok. TerraFirmaCraft, Distant Horizons, Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids ve Oculus ile de çalışır.',
+                'g.a3': "Hayır. Zorunlu mod yok. Distant Horizons, Create, Electrodynamics, Serene Seasons, Tough As Nails, Flowing Fluids, C2ME, Chunky ve Oculus ile de çalışır.",
                 'g.q4': 'NeoForge sürümü var mı?',
-                'g.a4': 'NeoForge 1.21.1 sürümü yakında geliyor.',
+                'g.a4': "0.12 betası Forge 1.20.1 için. NeoForge 1.21.1 sürümü Forge yayınından yaklaşık bir hafta sonra gelir; o zamana kadar NeoForge’da 0.11.3 var.",
                 'g.q5': 'Depremler yapılarımı yıkar mı?',
-                'g.a5': 'Evet. Hasar, yapının malzemesine ve temeline bağlıdır; temel, taban izolasyonu ve çapraz destekler işe yarar. <code class="font-mono text-purewhite">quakesBreakBuilds</code> yapılandırma seçeneği bunu kapatır.',
+                'g.a5': "Yıkabilir. Hasar, yapının malzemesine ve temeline bağlıdır. Binanın altındaki Sismik İzolatör onu sarsıntıda ve fay kaymasında tek parça taşır. <code class=\"font-mono text-purewhite\">quakesBreakBuilds</code> yapılandırma seçeneği hasarı kapatır.",
                 'contact.tag': '// İLETİŞİM',
                 'footer.copy': 'Tüm hakları saklıdır.',
                 'foot.versions': 'Sürümler',
