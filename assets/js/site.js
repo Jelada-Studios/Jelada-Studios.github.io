@@ -27,20 +27,11 @@
 
     function scrollToTarget(hash) {
         const el = hash && hash !== '#' && hash !== '#top' ? $(hash) : null;
-        if (lenis) {
-            programmatic = true;
-            // Lenis honours the page's scroll-padding-top (6rem). The pinned Games sequence is the one
-            // place that should land flush, so the stage is already pinned when you arrive.
-            const stage = el && el.querySelector('.games-stage');
-            const flush = !!stage && getComputedStyle(stage).position === 'sticky';
-            lenis.scrollTo(el || 0, {
-                offset: flush ? 96 : 0,
-                duration: 1.5,
-                easing: (t) => 1 - Math.pow(1 - t, 4),
-                onComplete: () => { programmatic = false; }
-            });
-        } else if (el) {
+        if (el) {
             el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+            // Keyboard users land where they jumped to (the skip link, Contact), not back in the nav
+            if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+            el.focus({ preventScroll: true });
         } else {
             window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
         }

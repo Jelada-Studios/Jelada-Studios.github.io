@@ -122,16 +122,21 @@
         fetch('https://api.github.com/repos/Jelada-Studios/fts-geology/releases?per_page=10', { headers: { Accept: 'application/vnd.github+json' } })
             .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
             .then((list) => {
-                const rel = (list || []).find((r) => !r.draft);
+                // This page is the Forge one: the newest published release that carries the Forge jar
+                // (not a slim, sources or NeoForge jar).
+                const forgeJars = (r) => (r.assets || []).filter((a) => /^fts-geology-\d.*\.jar$/i.test(a.name)
+                    && !/-(slim|sources)\.jar$/i.test(a.name) && !/neoforge/i.test(a.name));
+                const published = (list || []).filter((r) => !r.draft);
+                const rel = published.find((r) => forgeJars(r).length) || published[0];
                 if (!rel) return;
-                const jars = (rel.assets || []).filter((a) => /\.jar$/i.test(a.name) && !/-(slim|sources)\.jar$/i.test(a.name));
+                const jars = forgeJars(rel);
                 const jar = jars[0];
                 set('[data-rel-ver]', String(rel.tag_name || rel.name || '').replace(/^v/, ''));
                 const pre = $('[data-rel-pre]', box);
                 if (pre) pre.hidden = !rel.prerelease;
                 if (rel.published_at) set('[data-rel-date]', new Date(rel.published_at).toLocaleDateString(locale(), { year: 'numeric', month: 'short', day: 'numeric' }));
                 if (!jar) return;
-                set('[data-rel-size]', (jar.size / 1048576).toFixed(1) + ' MB');
+                set('[data-rel-size]', (jar.size / 1e6).toFixed(1) + ' MB');
                 set('[data-rel-dl]', jars.reduce((n, a) => n + (a.download_count || 0), 0).toLocaleString(locale()));
                 const link = $('[data-rel-jar]', box);
                 if (link && jar.browser_download_url) link.href = jar.browser_download_url;
@@ -140,6 +145,7 @@
                 if (sum && btn) {
                     set('[data-rel-sha-text]', sum[1]);
                     btn.setAttribute('data-copy', sum[1]);
+                    btn.setAttribute('aria-label', 'SHA-256 ' + sum[1]);
                     btn.disabled = false;
                 }
             })
@@ -164,6 +170,13 @@
             }
             if (!ok) return;
             row.classList.add('is-copied');
+            // The checksum button has no visible state of its own: say it out loud
+            const said = row === btn && btn.parentElement ? btn.parentElement.querySelector('[data-copy-state]') : null;
+            if (said) {
+                const d = (window.SITE_I18N || {})[document.documentElement.lang === 'tr' ? 'tr' : 'en'] || {};
+                said.textContent = d['g.copied'] || 'Copied';
+                setTimeout(() => { said.textContent = ''; }, 1800);
+            }
             clearTimeout(timer);
             timer = setTimeout(() => row.classList.remove('is-copied'), 1800);
         });

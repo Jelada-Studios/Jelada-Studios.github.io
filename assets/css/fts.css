@@ -306,7 +306,7 @@ html.js .thermal-ramp[data-reveal]:not(.in) { opacity: 1; }
 .rel-meta dd { margin: 0.3rem 0 0; font-family: "JetBrains Mono", monospace; font-size: 0.9375rem; color: rgb(var(--c-fg)); font-variant-numeric: tabular-nums; }
 .rel-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .rel-btn {
-    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0.95rem 1.5rem;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 0.95rem 1.5rem;
     border: 2px solid rgb(var(--c-line)); color: rgb(var(--c-fg)); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem;
     transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.5s var(--ease-out);
 }
