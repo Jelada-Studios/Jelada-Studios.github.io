@@ -246,6 +246,10 @@ html.js .thermal-ramp[data-reveal]:not(.in) { opacity: 1; }
 .fact-h { font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 0.6rem; color: rgb(var(--c-fg)); }
 .fact-h::before { content: ""; display: block; width: 1.75rem; height: 2px; background: rgb(var(--c-accent)); margin-bottom: 0.8rem; }
 .photo-wide { aspect-ratio: 16 / 10; }
+/* Gallery: one column on a phone, two on a tablet, three on a desktop */
+.gal { display: grid; grid-template-columns: 1fr; gap: 2rem 1.5rem; }
+@media (min-width: 768px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 768px) { .photo-wide { aspect-ratio: 21 / 9; } }
 .photo-tall { aspect-ratio: 4 / 5; }
 

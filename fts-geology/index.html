@@ -52,7 +52,7 @@
     <meta property="og:image" content="https://jeladastudios.com/assets/img/og-fts.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A river valley between snowy peaks">
+    <meta property="og:image:alt" content="Mountain belts and stratovolcanoes seen from the sea">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="FT&rsquo;s Geology 0.12: plate tectonics and volcanoes for Minecraft">
@@ -62,12 +62,12 @@
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin-500-normal.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" crossorigin>
-    <link rel="preload" as="image" type="image/avif" href="/assets/img/mod/mountain-valley-1280.avif"
-          imagesrcset="/assets/img/mod/mountain-valley-640.avif 640w, /assets/img/mod/mountain-valley-1280.avif 1280w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="/assets/img/mod/relief-coast-1280.avif"
+          imagesrcset="/assets/img/mod/relief-coast-640.avif 640w, /assets/img/mod/relief-coast-1280.avif 1280w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">
 
     <link rel="stylesheet" href="/assets/css/tailwind.css?v=3a7d5ec4">
     <link rel="stylesheet" href="/assets/css/site.css?v=b862aace">
-    <link rel="stylesheet" href="/assets/css/fts.css?v=f771cff8">
+    <link rel="stylesheet" href="/assets/css/fts.css?v=b8a34911">
 
     <script type="application/ld+json">
 {
@@ -284,9 +284,9 @@
                 <div class="fts-hero-frame">
                     <div class="fts-parallax">
                         <picture>
-                            <source type="image/avif" srcset="/assets/img/mod/mountain-valley-640.avif 640w, /assets/img/mod/mountain-valley-1280.avif 1280w" sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw">
-                            <source type="image/webp" srcset="/assets/img/mod/mountain-valley-640.webp 640w, /assets/img/mod/mountain-valley-1280.webp 1280w" sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw">
-                            <img src="/assets/img/mod/mountain-valley.jpg" alt="A river valley between snowy peaks" data-i18n-alt="g.alt.valley" width="1280" height="800" decoding="async" fetchpriority="high" data-hero-decode class="fts-hero-img">
+                            <source type="image/avif" srcset="/assets/img/mod/relief-coast-640.avif 640w, /assets/img/mod/relief-coast-1280.avif 1280w" sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/relief-coast-640.webp 640w, /assets/img/mod/relief-coast-1280.webp 1280w" sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw">
+                            <img src="/assets/img/mod/relief-coast.jpg" alt="Mountain belts and stratovolcanoes seen from the sea" data-i18n-alt="g.alt.valley" width="1280" height="800" decoding="async" fetchpriority="high" data-hero-decode class="fts-hero-img">
                         </picture>
                     </div>
                     <div class="vignette"></div>
@@ -359,9 +359,9 @@
                         <div class="photo ">
                             <div class="photo-inner">
                             <picture>
-                                <source type="image/avif" srcset="/assets/img/mod/everest-640.avif 640w, /assets/img/mod/everest-1280.avif 1280w" sizes="(min-width: 1024px) 560px, 100vw">
-                                <source type="image/webp" srcset="/assets/img/mod/everest-640.webp 640w, /assets/img/mod/everest-1280.webp 1280w" sizes="(min-width: 1024px) 560px, 100vw">
-                                <img src="/assets/img/mod/everest.jpg" alt="Everest seen from a river far below" data-i18n-alt="g.alt.everest" width="1280" height="800" loading="lazy" decoding="async">
+                                <source type="image/avif" srcset="/assets/img/mod/everest-forest-640.avif 640w, /assets/img/mod/everest-forest-1280.avif 1280w" sizes="(min-width: 1024px) 560px, 100vw">
+                                <source type="image/webp" srcset="/assets/img/mod/everest-forest-640.webp 640w, /assets/img/mod/everest-forest-1280.webp 1280w" sizes="(min-width: 1024px) 560px, 100vw">
+                                <img src="/assets/img/mod/everest-forest.jpg" alt="Everest above a pine forest" data-i18n-alt="g.alt.everest" width="1280" height="800" loading="lazy" decoding="async">
                             </picture>
                             </div>
                             <div class="vignette"></div>
@@ -386,8 +386,98 @@
         </div>
     </section>
 
+    <!-- ============================ GALLERY ============================ -->
+    <section id="gallery" class="relative py-24 md:py-32 px-6 md:px-12 bg-darkgray border-t-2 border-line overflow-clip">
+        <i class="sec-rule" aria-hidden="true"></i>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <span data-reveal="up" class="font-mono text-tensionred text-sm tracking-widest uppercase block mb-4" data-i18n="g.gal.tag">// GALLERY</span>
+            <h2 class="text-5xl md:text-7xl font-bold uppercase tracking-tighter mb-6"><span data-reveal="chars" style="--reveal-delay:60ms"><span data-i18n-html="g.gal.title" data-chars>In the<br>Relief World</span></span></h2>
+            <p data-reveal="up" class="text-lg text-rawgray leading-relaxed mb-10 md:mb-12 max-w-3xl" data-i18n="g.gal.lead">Screenshots from FT’s Geology 0.12 test worlds, taken with a shader pack.</p>
+            <div class="gal">
+                <figure data-reveal="up" style="--reveal-delay:0ms" class="m-0">
+                    <div class="photo photo-wide">
+                        <div class="photo-inner">
+                        <picture>
+                            <source type="image/avif" srcset="/assets/img/mod/subduction-arc-640.avif 640w, /assets/img/mod/subduction-arc-1280.avif 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/subduction-arc-640.webp 640w, /assets/img/mod/subduction-arc-1280.webp 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <img src="/assets/img/mod/subduction-arc.jpg" alt="A subduction zone: the mountain belt and a large stratovolcano" data-i18n-alt="g.gal.1" width="1280" height="800" loading="lazy" decoding="async">
+                        </picture>
+                        </div>
+                        <div class="vignette"></div>
+                    </div>
+                    <figcaption class="photo-cap" data-i18n="g.gal.1">A subduction zone: the mountain belt and a large stratovolcano</figcaption>
+                </figure>
+                <figure data-reveal="up" style="--reveal-delay:80ms" class="m-0">
+                    <div class="photo photo-wide">
+                        <div class="photo-inner">
+                        <picture>
+                            <source type="image/avif" srcset="/assets/img/mod/everest-summit-640.avif 640w, /assets/img/mod/everest-summit-1280.avif 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/everest-summit-640.webp 640w, /assets/img/mod/everest-summit-1280.webp 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <img src="/assets/img/mod/everest-summit.jpg" alt="Everest’s summit from above" data-i18n-alt="g.gal.2" width="1280" height="800" loading="lazy" decoding="async">
+                        </picture>
+                        </div>
+                        <div class="vignette"></div>
+                    </div>
+                    <figcaption class="photo-cap" data-i18n="g.gal.2">Everest’s summit from above</figcaption>
+                </figure>
+                <figure data-reveal="up" style="--reveal-delay:160ms" class="m-0">
+                    <div class="photo photo-wide">
+                        <div class="photo-inner">
+                        <picture>
+                            <source type="image/avif" srcset="/assets/img/mod/river-forest-640.avif 640w, /assets/img/mod/river-forest-1280.avif 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/river-forest-640.webp 640w, /assets/img/mod/river-forest-1280.webp 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <img src="/assets/img/mod/river-forest.jpg" alt="A river through the forest below the peaks" data-i18n-alt="g.gal.3" width="1280" height="800" loading="lazy" decoding="async">
+                        </picture>
+                        </div>
+                        <div class="vignette"></div>
+                    </div>
+                    <figcaption class="photo-cap" data-i18n="g.gal.3">A river through the forest below the peaks</figcaption>
+                </figure>
+                <figure data-reveal="up" style="--reveal-delay:0ms" class="m-0">
+                    <div class="photo photo-wide">
+                        <div class="photo-inner">
+                        <picture>
+                            <source type="image/avif" srcset="/assets/img/mod/dormant-strato-640.avif 640w, /assets/img/mod/dormant-strato-1280.avif 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/dormant-strato-640.webp 640w, /assets/img/mod/dormant-strato-1280.webp 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <img src="/assets/img/mod/dormant-strato.jpg" alt="A dormant stratovolcano and its crater" data-i18n-alt="g.gal.4" width="1280" height="800" loading="lazy" decoding="async">
+                        </picture>
+                        </div>
+                        <div class="vignette"></div>
+                    </div>
+                    <figcaption class="photo-cap" data-i18n="g.gal.4">A dormant stratovolcano and its crater</figcaption>
+                </figure>
+                <figure data-reveal="up" style="--reveal-delay:80ms" class="m-0">
+                    <div class="photo photo-wide">
+                        <div class="photo-inner">
+                        <picture>
+                            <source type="image/avif" srcset="/assets/img/mod/strato-springs-640.avif 640w, /assets/img/mod/strato-springs-1280.avif 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/strato-springs-640.webp 640w, /assets/img/mod/strato-springs-1280.webp 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <img src="/assets/img/mod/strato-springs.jpg" alt="A small stratovolcano with a geyser and hot springs" data-i18n-alt="g.gal.5" width="1280" height="800" loading="lazy" decoding="async">
+                        </picture>
+                        </div>
+                        <div class="vignette"></div>
+                    </div>
+                    <figcaption class="photo-cap" data-i18n="g.gal.5">A small stratovolcano with a geyser and hot springs</figcaption>
+                </figure>
+                <figure data-reveal="up" style="--reveal-delay:160ms" class="m-0">
+                    <div class="photo photo-wide">
+                        <div class="photo-inner">
+                        <picture>
+                            <source type="image/avif" srcset="/assets/img/mod/everest-lake-640.avif 640w, /assets/img/mod/everest-lake-1280.avif 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <source type="image/webp" srcset="/assets/img/mod/everest-lake-640.webp 640w, /assets/img/mod/everest-lake-1280.webp 1280w" sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw">
+                            <img src="/assets/img/mod/everest-lake.jpg" alt="Everest at sunset over a forest lake" data-i18n-alt="g.gal.6" width="1280" height="800" loading="lazy" decoding="async">
+                        </picture>
+                        </div>
+                        <div class="vignette"></div>
+                    </div>
+                    <figcaption class="photo-cap" data-i18n="g.gal.6">Everest at sunset over a forest lake</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- ============================ BOUNDARIES ============================ -->
-    <section id="boundaries" class="relative py-32 md:py-40 px-6 md:px-12 bg-darkgray border-t-2 border-line overflow-clip">
+    <section id="boundaries" class="relative py-32 md:py-40 px-6 md:px-12 bg-black border-t-2 border-line overflow-clip">
         <i class="sec-rule" aria-hidden="true"></i>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="mb-12 md:mb-16 max-w-3xl">
@@ -920,9 +1010,9 @@
         <div class="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
             <span data-reveal="up" class="font-mono text-tensionred text-sm tracking-widest uppercase block mb-8" data-i18n="contact.tag">// CONNECT</span>
 
-            <a href="mailto:contact@jeladastudios.com" data-roll data-reveal="up" style="--reveal-delay:80ms" class="roll text-[clamp(1.1rem,5.6vw,1.875rem)] md:text-5xl lg:text-7xl font-bold uppercase tracking-tighter mb-16 break-all">contact@jeladastudios.com</a>
+            <a href="mailto:contact@jeladastudios.com" lang="en" data-roll data-reveal="up" style="--reveal-delay:80ms" class="roll text-[clamp(1.1rem,5.6vw,1.875rem)] md:text-5xl lg:text-7xl font-bold uppercase tracking-tighter mb-16 break-all">contact@jeladastudios.com</a>
 
-            <div data-reveal="up" style="--reveal-delay:160ms" class="flex gap-8 mb-16">
+            <div data-reveal="up" style="--reveal-delay:160ms" class="flex flex-wrap justify-center gap-6 mb-16">
                 <a href="https://www.instagram.com/jeladastudios/" target="_blank" rel="noopener noreferrer" aria-label="Jelada Studios on Instagram" class="magnetic w-16 h-16 border-2 border-line flex items-center justify-center text-2xl text-rawgray hover:text-black hover:bg-purewhite hover:border-purewhite">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                 </a>
@@ -932,9 +1022,13 @@
                 <a href="https://github.com/Jelada-Studios" target="_blank" rel="noopener noreferrer" aria-label="Jelada Studios on GitHub" class="magnetic w-16 h-16 border-2 border-line flex items-center justify-center text-2xl text-rawgray hover:text-black hover:bg-purewhite hover:border-purewhite">
                     <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.83.58C20.56 22.29 24 17.79 24 12.5 24 5.87 18.63.5 12 .5z"/></svg>
                 </a>
+                <a href="https://www.youtube.com/@JeladaStudios" target="_blank" rel="noopener noreferrer" aria-label="Jelada Studios on YouTube" class="magnetic w-16 h-16 border-2 border-line flex items-center justify-center text-2xl text-rawgray hover:text-black hover:bg-purewhite hover:border-purewhite">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://www.reddit.com/user/JeladaStudios/" target="_blank" rel="noopener noreferrer" aria-label="Jelada Studios on Reddit" class="magnetic w-16 h-16 border-2 border-line flex items-center justify-center text-2xl text-rawgray hover:text-black hover:bg-purewhite hover:border-purewhite">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+                </a>
             </div>
-
-            <div class="foot-mark" aria-hidden="true"><span data-reveal="chars"><span data-chars>Jelada</span></span></div>
 
             <div class="w-full border-t border-line pt-8 flex flex-col items-center font-mono text-xs text-faint uppercase">
                 <p>&copy; <span id="year">2026</span> <span lang="en">Jelada Studios</span>. <span data-i18n="footer.copy">All rights reserved.</span></p>
@@ -1040,13 +1134,22 @@
                 'g.i7': 'Weather station (3-day forecast)',
                 'g.i8': 'Volcano observatory',
                 'g.in.guide': "An in-game Field Guide explains every one of them, and advancements follow a geologist’s path.",
-                'g.alt.valley': 'A river valley between snowy peaks',
-                'g.alt.everest': 'Everest seen from a river far below',
+                'g.alt.valley': "Mountain belts and stratovolcanoes seen from the sea",
+                'g.alt.everest': "Everest above a pine forest",
                 'g.alt.rift': 'A rift valley at sunset',
                 'g.alt.village': 'A village after a strong earthquake',
                 'g.alt.strato': 'A stratovolcano erupting',
                 'g.alt.spring': 'A hot spring with microbial mats',
                 'g.alt.flame': 'A standing gas flame at night',
+                'g.gal.tag': "// GALLERY",
+                'g.gal.title': "In the<br>Relief World",
+                'g.gal.lead': "Screenshots from FT’s Geology 0.12 test worlds, taken with a shader pack.",
+                'g.gal.1': "A subduction zone: the mountain belt and a large stratovolcano",
+                'g.gal.2': "Everest’s summit from above",
+                'g.gal.3': "A river through the forest below the peaks",
+                'g.gal.4': "A dormant stratovolcano and its crater",
+                'g.gal.5': "A small stratovolcano with a geyser and hot springs",
+                'g.gal.6': "Everest at sunset over a forest lake",
                 'g.s5.tag': '// GET IT',
                 'g.s5.title': "Version<br>0.12 Beta",
                 'g.s5.upd': "Last updated for 0.12.0-beta.1, November 2026.",
@@ -1198,13 +1301,22 @@
                 'g.i7': 'Hava istasyonu (3 günlük tahmin)',
                 'g.i8': 'Volkan gözlemevi',
                 'g.in.guide': "Oyun içi Saha Rehberi hepsini anlatır; ilerlemeler bir jeoloğun yolunu izler.",
-                'g.alt.valley': 'Karlı zirveler arasında bir nehir vadisi',
-                'g.alt.everest': 'Çok aşağıdaki bir nehirden görünen Everest',
+                'g.alt.valley': "Denizden görülen dağ kuşakları ve stratovolkanlar",
+                'g.alt.everest': "Çam ormanının üstünde Everest",
                 'g.alt.rift': 'Gün batımında bir rift vadisi',
                 'g.alt.village': 'Güçlü bir depremden sonra bir köy',
                 'g.alt.strato': 'Püskürmekte olan bir stratovolkan',
                 'g.alt.spring': 'Mikrobiyal matlı bir kaplıca',
                 'g.alt.flame': 'Geceleyin yanan sabit bir gaz alevi',
+                'g.gal.tag': "// GALERİ",
+                'g.gal.title': "Kabartma<br>Dünyasından",
+                'g.gal.lead': "FT’s Geology 0.12 deneme dünyalarından, bir shader paketiyle çekilmiş kareler.",
+                'g.gal.1': "Yitim zonu: dağ kuşağı ve büyük bir stratovolkan",
+                'g.gal.2': "Yukarıdan Everest’in zirvesi",
+                'g.gal.3': "Zirvelerin altında ormandan geçen bir nehir",
+                'g.gal.4': "Uyuyan bir stratovolkan ve krateri",
+                'g.gal.5': "Gayzeri ve kaplıcalarıyla küçük bir stratovolkan",
+                'g.gal.6': "Gün batımında Everest ve bir orman gölü",
                 'g.s5.tag': '// İNDİR',
                 'g.s5.title': "Sürüm<br>0.12 Beta",
                 'g.s5.upd': "0.12.0-beta.1 için güncellendi, Kasım 2026.",
