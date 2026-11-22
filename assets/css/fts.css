@@ -253,6 +253,49 @@ html.js .thermal-ramp[data-reveal]:not(.in) { opacity: 1; }
 /* The lead shot spans the row: a belt only reads as big when it is shown big */
 .gal-lead { grid-column: 1 / -1; }
 .gal-lead .photo-wide { aspect-ratio: 21 / 9; }
+/* Gallery shots open large: the shot lifts a touch under the pointer, a corner mark says it opens */
+.gal-link { display: block; position: relative; cursor: zoom-in; outline-offset: 4px; }
+.gal-link img { transition: transform 0.9s var(--ease-out); }
+.gal-link:hover img { transform: scale(1.025); }
+.gal-zoom {
+    position: absolute; right: 0.75rem; top: 0.75rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+    background: rgb(10 10 10 / 0.55); color: #f5f5f4; border: 1px solid rgb(255 255 255 / 0.18);
+    opacity: 0; transform: translateY(-4px); transition: opacity 0.3s ease, transform 0.4s var(--ease-out);
+}
+.gal-zoom svg { width: 1rem; height: 1rem; }
+.gal-link:hover .gal-zoom, .gal-link:focus-visible .gal-zoom { opacity: 1; transform: none; }
+@media (hover: none) { .gal-zoom { opacity: 1; transform: none; } }
+
+/* Large view: the shot as big as the screen allows, nothing else */
+.lb { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(6 6 6 / 0.97); color: #f5f5f4; }
+.lb::backdrop { background: rgb(0 0 0 / 0.85); }
+.lb[open] { display: grid; place-items: center; }
+.lb-fig { margin: 0; padding: 4.5rem 4.5rem 3.5rem; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+.lb-fig picture { display: contents; }
+.lb-fig img { max-width: calc(100vw - 9rem); max-height: calc(100dvh - 10rem); width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 80px rgb(0 0 0 / 0.5); }
+.lb-cap { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(245 245 244 / 0.75); text-align: center; }
+.lb-count { color: rgb(245 245 244 / 0.45); margin-left: 0.75rem; }
+.lb-btn { position: absolute; width: 3rem; height: 3rem; display: grid; place-items: center; color: #f5f5f4; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(10 10 10 / 0.5); transition: border-color 0.3s ease, background-color 0.3s ease; }
+.lb-btn:hover { border-color: rgb(var(--c-accent)); background: rgb(10 10 10 / 0.8); }
+.lb-btn svg { width: 1.25rem; height: 1.25rem; }
+.lb-close { top: 1rem; right: 1rem; }
+.lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-prev:active { transform: translateY(-50%) scale(0.96); }
+.lb-next:active { transform: translateY(-50%) scale(0.96); }
+@media (max-width: 767px) {
+    .lb-fig { padding: 4rem 0.75rem 5.5rem; }
+    .lb-fig img { max-width: calc(100vw - 1.5rem); max-height: calc(100dvh - 12rem); }
+    .lb-prev, .lb-next { top: auto; bottom: 1rem; transform: none; }
+    .lb-prev { left: calc(50% - 3.5rem); }
+    .lb-next { right: calc(50% - 3.5rem); }
+    .lb-prev:active, .lb-next:active { transform: scale(0.96); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .lb[open] .lb-fig img { animation: lbIn 0.45s var(--ease-out); }
+}
+@keyframes lbIn { from { opacity: 0; transform: scale(0.985); } }
+html.lb-on { overflow: hidden; }
 @media (min-width: 768px) { .photo-wide { aspect-ratio: 21 / 9; } }
 .photo-tall { aspect-ratio: 4 / 5; }
 

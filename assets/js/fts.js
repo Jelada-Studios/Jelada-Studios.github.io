@@ -152,6 +152,63 @@
             .catch(() => {});
     })();
 
+    /* ================= Gallery: large view ================= */
+    (function () {
+        const box = $('#lightbox');
+        const links = $$('.gal-link');
+        if (!box || !links.length || typeof box.showModal !== 'function') return;  // old browsers keep the plain links
+        const img = $('[data-lb-img]', box);
+        const avif = $('[data-lb-avif]', box);
+        const cap = $('[data-lb-cap]', box);
+        const count = $('[data-lb-count]', box);
+        let at = 0;
+        let opener = null;
+        const show = (i) => {
+            at = (i + links.length) % links.length;
+            const link = links[at];
+            const shot = $('img', link);
+            const caption = link.parentElement.querySelector('figcaption');
+            avif.srcset = link.getAttribute('data-avif');
+            img.src = link.getAttribute('href');
+            img.alt = shot.alt;
+            cap.textContent = caption ? caption.textContent : shot.alt;
+            count.textContent = (at + 1) + ' / ' + links.length;
+            // warm the next shot
+            const next = links[(at + 1) % links.length];
+            const pre = new Image();
+            pre.src = next.getAttribute('href');
+        };
+        links.forEach((link, i) => link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            opener = link;
+            show(i);
+            document.documentElement.classList.add('lb-on');
+            box.showModal();
+        }));
+        box.addEventListener('close', () => {
+            document.documentElement.classList.remove('lb-on');
+            if (opener) opener.focus({ preventScroll: true });
+        });
+        $('[data-lb-close]', box).addEventListener('click', () => box.close());
+        $$('[data-lb-step]', box).forEach((b) => b.addEventListener('click', () => show(at + Number(b.getAttribute('data-lb-step')))));
+        // a click on the dark ground (not on the shot or a button) closes it
+        box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lb-fig')) box.close(); });
+        box.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+        });
+        // swipe on a phone
+        let x0 = null;
+        box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+        box.addEventListener('pointerup', (e) => {
+            if (x0 === null) return;
+            const dx = e.clientX - x0;
+            x0 = null;
+            if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+        });
+    })();
+
     /* ================= Copy buttons ================= */
     $$('[data-copy]').forEach((btn) => {
         const row = btn.closest('.cmd') || btn;
