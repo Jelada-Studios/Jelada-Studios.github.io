@@ -250,6 +250,9 @@ html.js .thermal-ramp[data-reveal]:not(.in) { opacity: 1; }
 .gal { display: grid; grid-template-columns: 1fr; gap: 2rem 1.5rem; }
 @media (min-width: 768px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The lead shot spans the row: a belt only reads as big when it is shown big */
+.gal-lead { grid-column: 1 / -1; }
+.gal-lead .photo-wide { aspect-ratio: 21 / 9; }
 @media (min-width: 768px) { .photo-wide { aspect-ratio: 21 / 9; } }
 .photo-tall { aspect-ratio: 4 / 5; }
 
