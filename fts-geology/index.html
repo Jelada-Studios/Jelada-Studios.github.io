@@ -934,9 +934,9 @@
                         <details class="rel-verify">
                             <summary data-i18n="g.rel.how">How to check your download</summary>
                             <ol>
-                                <li data-i18n-html="g.rel.v1">From 0.12.0-beta.1 on, every jar is built from the public source by GitHub Actions, not on anyone’s computer.</li>
+                                <li data-i18n-html="g.rel.v1">GitHub Actions builds our jars from the public source, from 0.12.0-beta.1 on. The one exception is 0.13.0-beta.1: we built it on our own computer from the same public source, because Forge’s server was down that day.</li>
                                 <li data-i18n-html="g.rel.v2">Compare the SHA-256 above with your file: <code>certutil -hashfile fts-geology-&lt;version&gt;.jar SHA256</code> on Windows, <code>sha256sum</code> on Linux, <code>shasum -a 256</code> on macOS.</li>
-                                <li data-i18n-html="g.rel.v3">To see where it was built, run <code>gh attestation verify fts-geology-&lt;version&gt;.jar --repo Jelada-Studios/fts-geology</code> with the <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>.</li>
+                                <li data-i18n-html="g.rel.v3">For a jar built by GitHub, you can also run <code>gh attestation verify fts-geology-&lt;version&gt;.jar --repo Jelada-Studios/fts-geology</code> with the <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>.</li>
                             </ol>
                         </details>
                         <p class="rel-more"><a href="/fts-geology/changes/" data-i18n="g.rel.changes">All versions and what changed</a></p>
@@ -1262,9 +1262,9 @@
                 'g.rel.nosum': 'On the release page',
                 'g.rel.copysum': 'Copy',
                 'g.rel.how': 'How to check your download',
-                'g.rel.v1': "From 0.12.0-beta.1 on, every jar is built from the public source by GitHub Actions, not on anyone’s computer.",
+                'g.rel.v1': "GitHub Actions builds our jars from the public source, from 0.12.0-beta.1 on. The one exception is 0.13.0-beta.1: we built it on our own computer from the same public source, because Forge’s server was down that day.",
                 'g.rel.v2': "Compare the SHA-256 above with your file: <code>certutil -hashfile fts-geology-&lt;version&gt;.jar SHA256</code> on Windows, <code>sha256sum</code> on Linux, <code>shasum -a 256</code> on macOS.",
-                'g.rel.v3': 'To see where it was built, run <code>gh attestation verify fts-geology-&lt;version&gt;.jar --repo Jelada-Studios/fts-geology</code> with the <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>.',
+                'g.rel.v3': 'For a jar built by GitHub, you can also run <code>gh attestation verify fts-geology-&lt;version&gt;.jar --repo Jelada-Studios/fts-geology</code> with the <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>.',
                 'g.rel.changes': 'All versions and what changed',
                 'g.rel.issues': 'Report a bug',
                 'g.s5.req': "FT’s Geology 0.13.0-beta.1 for Minecraft 1.20.1, Forge 47 or newer, Java 17. No required mods. Give the game at least 4 GB of memory. On NeoForge 1.21.1 the latest version is 0.12.",
@@ -1436,9 +1436,9 @@
                 'g.rel.nosum': 'Sürüm sayfasında',
                 'g.rel.copysum': 'Kopyala',
                 'g.rel.how': "İndirdiğiniz dosyayı nasıl doğrularsınız",
-                'g.rel.v1': "0.12.0-beta.1’den itibaren her jar, kimsenin bilgisayarında değil, GitHub Actions’ta açık kaynak koddan derlenir.",
+                'g.rel.v1': "0.12.0-beta.1’den itibaren jar’larımızı herkese açık koddan GitHub Actions derler. Tek istisna 0.13.0-beta.1: o gün Forge’un sunucusu arızalı olduğu için onu aynı koddan kendi bilgisayarımızda derledik.",
                 'g.rel.v2': "Yukarıdaki SHA-256’yı kendi dosyanızınkiyle karşılaştırın: Windows’ta <code>certutil -hashfile fts-geology-&lt;sürüm&gt;.jar SHA256</code>, Linux’ta <code>sha256sum</code>, macOS’ta <code>shasum -a 256</code>.",
-                'g.rel.v3': "Nerede derlendiğini görmek için <a href=\"https://cli.github.com\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub CLI</a> ile <code>gh attestation verify fts-geology-&lt;sürüm&gt;.jar --repo Jelada-Studios/fts-geology</code> komutunu çalıştırın.",
+                'g.rel.v3': "GitHub’ın derlediği bir jar için ayrıca <a href=\"https://cli.github.com\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub CLI</a> ile <code>gh attestation verify fts-geology-&lt;sürüm&gt;.jar --repo Jelada-Studios/fts-geology</code> komutunu çalıştırın.",
                 'g.rel.changes': 'Tüm sürümler ve değişenler',
                 'g.rel.issues': 'Hata bildir',
                 'g.s5.req': "FT’s Geology 0.13.0-beta.1: Minecraft 1.20.1, Forge 47 ya da üstü, Java 17. Zorunlu mod yok. Oyuna en az 4 GB bellek verin. NeoForge 1.21.1’de son sürüm 0.12.",
